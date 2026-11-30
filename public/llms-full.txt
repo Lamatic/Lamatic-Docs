@@ -455,7 +455,7 @@ lamatic project get --project-id <PROJECT_ID>
 - [npm package](https://www.npmjs.com/package/@lamatic/cli)
 - [API Keys](/docs/api-integration/api-key): where to find the credentials this CLI uses
 - [SDK](/docs/sdk): programmatic access from your application code
-- [Lamatic MCP](/docs/mcp/graph-mcp): build, deploy and run flows from any AI assistant
+- [Lamatic MCP](/docs/mcp/lamatic-mcp): build, deploy and run flows from any AI assistant
 
 
 ---
@@ -3431,125 +3431,6 @@ After selecting a template or shortcut, Lamatic opens the Flow Editor preloaded 
 1. Test the agent in the inline console before hitting **Deploy**.
 
 Once deployed, the green `Project Deployed` badge in the header confirms the latest version is live. You can redeploy as you iterate—the Vibe Build entry point is always a click away for starting additional agents.
-
-
----
-
-# Vulnerability Disclosure
-
-Source: https://lamatic.ai/docs/vulnerability-disclosure.md
-
-# Vulnerability Disclosure Program
-
-At Lamatic, we believe in collaborating with the global security researcher community to enhance the security of our products. By welcoming researchers to identify vulnerabilities in our systems, we aim to make our products more secure while fostering a cooperative security ecosystem. To this end, we reward researchers for their valuable contributions.
-
-## Scope of the Program
-
-### In Scope
-The following areas and vulnerabilities are included in the Vulnerability Disclosure Program:
-
-1. **Products**
-   - [Lamatic.ai Studio](https://studio.lamatic.ai/) — only the web application hosted at **studio.lamatic.ai** is in scope.
-
-2. **Vulnerability Categories**
-   - Cross-Site Scripting (XSS)
-   - SQL Injection
-   - Authentication flaws
-   - Data leakage
-   - Privilege escalation
-
-### Out of Scope
-The following are **not covered** by the program:
-
-1. Any asset or subdomain other than **studio.lamatic.ai**
-2. Social engineering attacks (e.g., phishing)
-3. Physical security vulnerabilities
-4. Denial of Service (DoS) or Distributed Denial of Service (DDoS) attacks
-5. Brute-force attacks against authentication or rate-limited endpoints
-6. Use of non-application attack vectors such as machine takeover, cookie takeover, local privilege escalation, or network sniffing
-7. Findings based on use of intrusive tools such as **Burp Suite**, **Wireshark**, or similar packet interception/analyzer tools
-8. Third-party integrations, dependencies, or services not owned or controlled by Lamatic
-
-## Submission Guidelines
-
-Security researchers are required to provide detailed information about identified vulnerabilities. Submissions should include:
-
-1. A clear description of the vulnerability  
-2. Step-by-step instructions to reproduce the issue  
-3. An impact analysis outlining the potential risk  
-4. Supporting evidence such as screenshots, videos, or scripts  
-5. Recommendations for remediation  
-
-### Submission
-
-<iframe className="airtable-embed" src="https://hackerone.com/cda3ef79-05ba-4d48-9138-5da543d24bde/embedded_submissions/new?locale=en" title="Submit Vulnerability Report" width="100%" height="1000"></iframe>
-
-## Response Times
-
-We strive to provide timely responses to all submissions:
-
-1. Initial response: **24 hours**  
-2. Severity assessment: **20 business days**  
-3. Status updates: **Every 30 business days**  
-4. Payment processing: **Within 60 days of validation**  
-
-## Review Process
-
-| **Step**                           | **Description**                                                                                                                                                                                                                          |
-| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **1. Acknowledgment**              | Confirm receipt of the report within **24–48 hours**. Assign a unique **Reference ID** to track the submission.                                                                                                                         |
-| **2. Initial Assessment**          | - Validate the authenticity of the issue. <br/> - Perform a **Duplicate Check** to ensure the bug hasn’t been previously reported. <br/> - Note that **multiple reports within the same exploit chain are considered one vulnerability**. <br/> - Share an NDA if necessary. |
-| **3. Severity Analysis**           | Assess the severity using a standard rating system such as **CVSS**: <br/> - **Critical**: Immediate, widespread impact (e.g., RCE, data breaches). <br/> - **High**: Significant functionality or security risks. <br/> - **Medium**: Moderate impact. <br/> - **Low**: Minor risks. |
-| **4. Assignment & Prioritization** | Assign the validated issue to the appropriate team and prioritize based on severity.                                                                                                               |
-| **5. Development & Fixing**        | Address the issue based on priority and ensure timely resolution.                                                                                                                                  |
-| **6. Researcher Verification**     | Notify the researcher upon resolving the issue. Provide testing environments or evidence (e.g., logs, screenshots) for verification.                                                                 |
-| **7. Reward & Closure**            | Issue the reward based on the severity, impact, and uniqueness of the vulnerability.                                                                                                               |
-| **8. Post-Resolution Analysis**    | Conduct a root cause analysis to identify gaps in code review, testing, or system architecture.                                                                                                     |
-
-## Rules of Engagement
-
-To ensure ethical conduct, researchers are required to adhere to the following guidelines:
-
-| **Do’s**                                      | **Don’ts**                                                                                           |
-|----------------------------------------------|------------------------------------------------------------------------------------------------------|
-| Test **only** within the defined scope (**studio.lamatic.ai**). | Do not test on any other Lamatic domains or services.                                                |
-| Avoid impacting production systems.          | Do not use automated tools (e.g., Burp Suite, Wireshark) or network-level scanners.                   |
-| Report vulnerabilities immediately.          | Do not exploit vulnerabilities beyond proof-of-concept or attempt denial of service.                 |
-| Operate responsibly and respect user privacy. | Do not attempt brute-force, credential stuffing, or machine-level exploitation.                      |
-| Submit logically distinct vulnerabilities as separate reports. | Do not submit **multiple reports from the same exploit chain**, as these will be **grouped as one vulnerability**. |
-
-## Legal Protections
-
-### Safe Harbor Clause
-
-Lamatic provides safe harbor for researchers acting in good faith, ensuring protection from legal consequences as long as they:
-
-1. Operate within the defined scope and guidelines  
-2. Avoid compromising user data  
-3. Do not disrupt services  
-4. Responsibly report vulnerabilities through the program  
-
-## Disclosure Restrictions
-
-By submitting a vulnerability report, you agree to abide by Lamatic’s [Terms & Conditions](https://lamatic.ai/docs/legal/terms-of-service) and the conditions outlined in this program.
-
-- All submitted reports are **confidential** and must **not** be shared publicly — including on social media, blogs, forums, or other channels — regardless of their resolution status.  
-- Even if a vulnerability report is marked as **invalid**, it is **strictly prohibited** to disclose any details of the finding without explicit written consent from Lamatic.  
-- Breaching these terms may disqualify you from receiving a reward and could result in legal action under applicable laws.  
-
-## Rewards
-
-| **Severity Level** | **Example Vulnerabilities**                       | **Reward Range**  |
-| ------------------ | ------------------------------------------------- | ----------------- |
-| Critical           | Remote code execution, data breaches              | $300–$500         |
-| High               | Privilege escalation, bypassing authentication    | $100–$300         |
-| Medium             | Sensitive data exposure, API misuse               | $50–$100          |
-| Low                | Minor misconfigurations, non-sensitive info leaks | Goodies and swag  |
-
-<br/>
-**Note:** Rewards are determined based on the severity, reproducibility, and uniqueness of the submission.  
-<br/>
-Thank you for contributing to the security of Lamatic's products!
 
 
 ---
@@ -14520,6 +14401,19 @@ const theme = createTheme({
 
 This allows the chat widget input to properly receive focus even when the Drawer is open, without affecting the overall functionality of your drawer.
 
+### Chat Fails From the Second Message With a Gemini Model
+
+If your Flow answers the first message and then fails with `Requests ending with a model turn are not supported`, the chat history sent to Gemini likely ends with a bot reply. The widget then shows only the generic message from **Error Message** in the Messages settings.
+
+**Solution:**
+
+1. Open the Generate Text Node in your Flow.
+2. Clear the **Messages (History)** field.
+3. Keep only the `chatMessage` variable in the **User** message.
+4. Click **Save**, reset the chat session, and test again.
+
+The Node then answers each message on its own and no longer sees earlier turns.
+
 This documentation provides a comprehensive guide to integrating the chat widget, including all necessary configurations and troubleshooting tips.
 
 
@@ -15009,7 +14903,7 @@ The MCP is open source. You can view, fork, and contribute on GitHub:
 
 ## Other Lamatic MCP Servers
 
-- [Lamatic MCP](/docs/mcp/graph-mcp): Build, deploy and run your Lamatic flows from any AI assistant
+- [Lamatic MCP](/docs/mcp/lamatic-mcp): Build, deploy and run your Lamatic flows from any AI assistant
 
 ---
 
@@ -15024,9 +14918,75 @@ Found an issue or want to suggest an improvement?
 
 ---
 
+# MCP Overview
+
+Source: https://lamatic.ai/docs/mcp.md
+
+# MCP in Lamatic
+
+[Model Context Protocol (MCP)](https://modelcontextprotocol.io) is an open standard for connecting AI assistants to external systems, data sources, APIs, tools, and services through one uniform interface.
+
+Lamatic ships three MCP products, each covering a different direction of the protocol:
+
+- **[Lamatic MCP](/docs/mcp/lamatic-mcp)** is a hosted MCP server at `https://mcp.lamatic.ai/mcp`. It lets AI assistants build, deploy, run and debug your flows.
+- **[MCP Node](/docs/mcp/mcp-node)** lets your flow consume tools from any external MCP server.
+- **[Docs MCP](/docs/mcp/docs-mcp)** is a hosted MCP server that answers questions about Lamatic itself.
+
+---
+
+## The three MCPs
+
+### Lamatic MCP: work on your projects from any AI assistant
+
+[Lamatic MCP](/docs/mcp/lamatic-mcp) (formerly Graph MCP) connects Claude, Cursor, VS Code or any MCP client to your Lamatic organization. Add `https://mcp.lamatic.ai/mcp` to your client and sign in with your Lamatic account. Your assistant can then list projects, create and edit flows, deploy them, run them, read logs, and work with D1 and VectorDB.
+
+**Use it when** you want an AI assistant to build or drive your flows. For example, a developer in Cursor asking for a new flow, deploying it, and running it to check the result.
+
+### MCP Node: consume external MCP servers
+
+The [MCP Node](/docs/mcp/mcp-node) connects your Lamatic flow to an existing MCP server. Configure the server's URL, headers, and protocol once, and any AI node downstream can call the tools that server exposes.
+
+**Use it when** you want your flow to call a third-party MCP server, such as a weather API, a database, or an internal tool catalog.
+
+### Docs MCP: query Lamatic docs from any AI assistant
+
+[Docs MCP](/docs/mcp/docs-mcp) is a hosted MCP server that Lamatic maintains. It indexes [lamatic.ai/docs](https://lamatic.ai/docs) into a RAG pipeline and exposes a `query_docs` tool. Any MCP client can ask natural-language questions about Lamatic and get answers with references. No setup, no API key.
+
+**Use it when** you want your AI assistant to answer questions about Lamatic itself (its nodes, agents, integrations and error messages) instead of you searching the docs manually.
+
+---
+
+## When to use which
+
+|                      | Lamatic MCP                                         | MCP Node                                 | Docs MCP                                                      |
+| -------------------- | --------------------------------------------------- | ---------------------------------------- | ------------------------------------------------------------- |
+| **Direction**        | External MCP client → your Lamatic projects         | Lamatic flow → external MCP server       | External MCP client → Lamatic-hosted docs server              |
+| **Role**             | Server (hosted by Lamatic)                          | Client (consumer)                        | Server (hosted by Lamatic)                                    |
+| **What you provide** | A Lamatic account                                   | The URL of an external MCP server        | Nothing                                                       |
+| **What you get**     | Tools to build, deploy, run and debug flows         | External tools available inside the flow | A `query_docs` tool that answers questions about Lamatic      |
+| **Typical caller**   | Claude, Cursor, VS Code, custom agents              | AI nodes inside your flow                | Claude, Cursor, anyone reading the docs                       |
+| **Auth model**       | Sign in with your Lamatic account (OAuth)           | Headers and API keys you set on the node | None (free to use)                                            |
+| **Setup location**   | Add `https://mcp.lamatic.ai/mcp` to your client     | Studio → MCP/Tools → MCP                 | Add `https://docmcp.lamatic.ai/api/mcp` to your client config |
+
+<Callout type="info">
+  The npm packages `@lamatic/graph-mcp` and `@lamatic/dev-mcp`, and the org and project API keys they needed, are deprecated. Use Lamatic MCP instead.
+</Callout>
+
+---
+
+## Quick chooser
+
+- "I want Claude or Cursor to build, deploy or run my Lamatic flows." → [Lamatic MCP](/docs/mcp/lamatic-mcp)
+- "I want my flow to use tools from an external service via MCP." → [MCP Node](/docs/mcp/mcp-node)
+- "I want my AI assistant to answer questions about Lamatic itself." → [Docs MCP](/docs/mcp/docs-mcp)
+- All of the above. → Connect Lamatic MCP and Docs MCP to your assistant, and use MCP Node inside the flows it builds.
+
+
+---
+
 # Lamatic MCP
 
-Source: https://lamatic.ai/docs/mcp/graph-mcp.md
+Source: https://lamatic.ai/docs/mcp/lamatic-mcp.md
 
 # Lamatic MCP
 
@@ -15113,88 +15073,68 @@ No token passes through the chat, and nothing is stored on the MCP server betwee
 
 To see, change or disconnect your connected assistants, open **[Connected apps](https://studio.lamatic.ai/pat)** in Lamatic Studio. Disconnecting takes effect within about 5 minutes for an assistant that is in the middle of a session.
 
-To work in a different organization, ask your assistant to run `graph_switch_organization` (or connect again), and pick the other organization on the sign-in page.
+To work in a different organization, ask your assistant to run `switch_organization` (or connect again), and pick the other organization on the sign-in page.
 
-Ask your assistant to run `graph_auth_status` at any time to see which organization, role and permissions the connection has, and which tools it can use.
+Ask your assistant to run `auth_status` at any time to see which organization, role and permissions the connection has, and which calls it can make.
 
 ---
 
 ## Tools
 
-Every project tool takes a `projectId`. Your assistant gets it from `graph_list_projects`, so you can refer to projects by name.
+Lamatic MCP has 22 tools. Related operations share one tool and take an `action` (for example `flows` with `action: "list"` or `"get"`), which keeps the list short enough for assistants to choose well. Tools that only read are always separate from tools that change things, so your client can confirm changes without asking about every read.
+
+Every project tool takes a `projectId`. Your assistant gets it from `projects`, so you can refer to projects by name.
 
 ### Account and projects
 
-| Tool | Description |
-|------|-------------|
-| `graph_auth_status` | Show the organization, role and permissions of this connection, and which tools it can use |
-| `graph_list_projects` | List the projects this connection can work in |
-| `graph_get_project` | Read one project's name, organization and settings |
-| `graph_switch_organization` | Reconnect to a different organization (signs in again) |
-| `graph_get_guide` | Read a built-in guide: `capabilities`, `conventions`, `troubleshooting`, `flow-template-chat` |
+| Tool | Actions | Description |
+| ---- | ------- | ----------- |
+| `auth_status` | | Show the organization, role and permissions of this connection, and which calls it can make |
+| `projects` | `list`, `get` | List the projects this connection can work in, or read one |
+| `switch_organization` | | Reconnect to a different organization (signs in again) |
+| `get_guide` | | Read a built-in guide: `capabilities`, `conventions`, `troubleshooting`, `flow-template-chat` |
 
 ### Flows
 
-| Tool | Description |
-|------|-------------|
-| `graph_list_flows` | List active flows with their input schemas |
-| `graph_load_flow_details` | Load one flow's details and input schema |
-| `graph_create_flow` | Create a flow from a node and edge graph |
-| `graph_update_flow` | Replace a flow's nodes and edges and/or its status (a full replace, not a merge) |
-| `graph_execute_flow` | Run a deployed flow with a payload |
-| `graph_generate_flow_skills` | Generate one Claude Skill per flow (what it does, when to use it, how to call it) |
+| Tool | Actions | Description |
+| ---- | ------- | ----------- |
+| `flows` | `list`, `get` | List active flows with their input schemas, or load one flow's full graph |
+| `create_flow` | | Create a flow from a node and edge graph |
+| `update_flow` | | Replace a flow's nodes and edges and/or its status (a full replace, not a merge) |
+| `run_flow` | `test`, `execute` | Run a flow's saved version without deploying, or its deployed version |
+| `generate_flow_skills` | | Generate one Claude Skill per flow (what it does, when to use it, how to call it) |
 
 ### Nodes and models
 
-| Tool | Description |
-|------|-------------|
-| `graph_list_nodes` | List the node types available for building flows |
-| `graph_get_node` | Get one node type's full configuration schema |
-| `graph_list_models` | List the model credentials configured in a project |
-| `graph_list_model_providers` | List supported model providers and the fields each one needs |
-| `graph_get_model_status` | Check whether a model is currently available |
-| `graph_create_model_credential` | Add a model provider credential. You enter the key on a Lamatic page, never in the chat |
+| Tool | Actions | Description |
+| ---- | ------- | ----------- |
+| `nodes` | `list`, `list_runnable`, `get` | List node types for building flows, list nodes that can run on their own, or get one node's configuration schema |
+| `run_node` | | Run a single node directly, outside a flow — for example post to Slack or scrape a page |
+| `models` | `list`, `providers`, `status` | List the model credentials in a project, the supported providers, or whether a model is available |
+| `create_model_credential` | | Add a model provider credential. You enter the key on a Lamatic page, never in the chat |
+| `list_secrets` | | List secret names (never values) to reference in flows |
 
-### Deployments
+### Deployments and logs
 
-Flow changes are not live until you deploy.
+| Tool | Actions | Description |
+| ---- | ------- | ----------- |
+| `deploy` | | Deploy the project's flows (runs in the background) |
+| `deployments` | `list`, `get` | List the project's deployments, or get one's status, changes and duration |
+| `logs` | `list`, `trace`, `trace_children` | Fetch execution logs, or a run's node-by-node trace |
+| `set_logging` | | Turn execution logging on or off (takes effect after the next deployment) |
 
-| Tool | Description |
-|------|-------------|
-| `graph_trigger_deployment` | Deploy the project's current flows (runs in the background) |
-| `graph_get_deployment` | Get one deployment's status, what changed and how long it took |
-| `graph_list_deployments` | List the project's deployments |
+### Data
 
-### Logs
+| Tool | Actions | Description |
+| ---- | ------- | ----------- |
+| `database` | `list_tables`, `describe_table` | List the tables in the project's D1 database, or a table's columns |
+| `database_write` | `query`, `create_table`, `drop_table` | Run a SQL query, or create or delete a table |
+| `vector_store` | `search`, `list_collections`, `get_collection`, `list_records`, `get_record` | Search a VectorDB collection, ranked by relevance, or browse collections and records |
+| `vector_store_write` | `create_collection`, `update_record`, `delete_collection` | Create or delete a collection, or update a record |
 
-| Tool | Description |
-|------|-------------|
-| `graph_get_logs` | Fetch execution logs for a project |
-| `graph_enable_logs` | Turn execution logging on (takes effect after the next deployment) |
-| `graph_disable_logs` | Turn execution logging off (takes effect after the next deployment) |
-
-### D1 database
-
-| Tool | Description |
-|------|-------------|
-| `graph_d1_list_tables` | List the tables in the project's D1 database |
-| `graph_d1_get_table_columns` | Get a table's columns |
-| `graph_d1_create_table` | Create a table |
-| `graph_d1_drop_table` | Delete a table |
-| `graph_d1_execute_query` | Run a SQL query |
-
-### VectorDB
-
-| Tool | Description |
-|------|-------------|
-| `graph_vectordb_list_collections` | List collections |
-| `graph_vectordb_get_collection` | Get a collection's properties and record count |
-| `graph_vectordb_create_collection` | Create a collection |
-| `graph_vectordb_delete_collection` | Delete a collection |
-| `graph_vectordb_list_records` | List records in a collection |
-| `graph_vectordb_get_record` | Get one record by ID |
-| `graph_vectordb_search` | Search a collection, ranked by relevance |
-| `graph_vectordb_update_record` | Update a record's fields |
+<Callout type="info">
+  Before version 4.0 these tools had a `graph_` prefix and there were 43 of them (for example `graph_list_flows`, now `flows` with `action: "list"`). If you wrote prompts or allowlists against the old names, update them.
+</Callout>
 
 The tools you see depend on the permissions you approved. A read-only connection, for example, does not get the tools that change anything.
 
@@ -15212,7 +15152,7 @@ Clients that support MCP prompts show these as slash commands:
 
 ## Supported flow triggers
 
-`graph_execute_flow` can run flows with these triggers:
+`run_flow` can run flows with these triggers:
 
 | Trigger | Supported |
 |---------|-----------|
@@ -15254,75 +15194,9 @@ why did the last run of the Onboarding flow fail?
 ## Links
 
 - [Connected apps](https://studio.lamatic.ai/pat) in Lamatic Studio
-- [GitHub repository](https://github.com/Lamatic/GraphMCP-Lamatic)
+- [GitHub repository](https://github.com/Lamatic/lamatic-mcp)
 - [Docs MCP](/docs/mcp/docs-mcp): ask questions about Lamatic from your AI assistant
 - [MCP Node](/docs/mcp/mcp-node): call external MCP servers from inside a flow
-
-
----
-
-# MCP Overview
-
-Source: https://lamatic.ai/docs/mcp.md
-
-# MCP in Lamatic
-
-[Model Context Protocol (MCP)](https://modelcontextprotocol.io) is an open standard for connecting AI assistants to external systems, data sources, APIs, tools, and services through one uniform interface.
-
-Lamatic ships three MCP products, each covering a different direction of the protocol:
-
-- **[Lamatic MCP](/docs/mcp/graph-mcp)** is a hosted MCP server at `https://mcp.lamatic.ai/mcp`. It lets AI assistants build, deploy, run and debug your flows.
-- **[MCP Node](/docs/mcp/mcp-node)** lets your flow consume tools from any external MCP server.
-- **[Docs MCP](/docs/mcp/docs-mcp)** is a hosted MCP server that answers questions about Lamatic itself.
-
----
-
-## The three MCPs
-
-### Lamatic MCP: work on your projects from any AI assistant
-
-[Lamatic MCP](/docs/mcp/graph-mcp) (formerly Graph MCP) connects Claude, Cursor, VS Code or any MCP client to your Lamatic organization. Add `https://mcp.lamatic.ai/mcp` to your client and sign in with your Lamatic account. Your assistant can then list projects, create and edit flows, deploy them, run them, read logs, and work with D1 and VectorDB.
-
-**Use it when** you want an AI assistant to build or drive your flows. For example, a developer in Cursor asking for a new flow, deploying it, and running it to check the result.
-
-### MCP Node: consume external MCP servers
-
-The [MCP Node](/docs/mcp/mcp-node) connects your Lamatic flow to an existing MCP server. Configure the server's URL, headers, and protocol once, and any AI node downstream can call the tools that server exposes.
-
-**Use it when** you want your flow to call a third-party MCP server, such as a weather API, a database, or an internal tool catalog.
-
-### Docs MCP: query Lamatic docs from any AI assistant
-
-[Docs MCP](/docs/mcp/docs-mcp) is a hosted MCP server that Lamatic maintains. It indexes [lamatic.ai/docs](https://lamatic.ai/docs) into a RAG pipeline and exposes a `query_docs` tool. Any MCP client can ask natural-language questions about Lamatic and get answers with references. No setup, no API key.
-
-**Use it when** you want your AI assistant to answer questions about Lamatic itself (its nodes, agents, integrations and error messages) instead of you searching the docs manually.
-
----
-
-## When to use which
-
-|                      | Lamatic MCP                                         | MCP Node                                 | Docs MCP                                                      |
-| -------------------- | --------------------------------------------------- | ---------------------------------------- | ------------------------------------------------------------- |
-| **Direction**        | External MCP client → your Lamatic projects         | Lamatic flow → external MCP server       | External MCP client → Lamatic-hosted docs server              |
-| **Role**             | Server (hosted by Lamatic)                          | Client (consumer)                        | Server (hosted by Lamatic)                                    |
-| **What you provide** | A Lamatic account                                   | The URL of an external MCP server        | Nothing                                                       |
-| **What you get**     | Tools to build, deploy, run and debug flows         | External tools available inside the flow | A `query_docs` tool that answers questions about Lamatic      |
-| **Typical caller**   | Claude, Cursor, VS Code, custom agents              | AI nodes inside your flow                | Claude, Cursor, anyone reading the docs                       |
-| **Auth model**       | Sign in with your Lamatic account (OAuth)           | Headers and API keys you set on the node | None (free to use)                                            |
-| **Setup location**   | Add `https://mcp.lamatic.ai/mcp` to your client     | Studio → MCP/Tools → MCP                 | Add `https://docmcp.lamatic.ai/api/mcp` to your client config |
-
-<Callout type="info">
-  The npm packages `@lamatic/graph-mcp` and `@lamatic/dev-mcp`, and the org and project API keys they needed, are deprecated. Use Lamatic MCP instead.
-</Callout>
-
----
-
-## Quick chooser
-
-- "I want Claude or Cursor to build, deploy or run my Lamatic flows." → [Lamatic MCP](/docs/mcp/graph-mcp)
-- "I want my flow to use tools from an external service via MCP." → [MCP Node](/docs/mcp/mcp-node)
-- "I want my AI assistant to answer questions about Lamatic itself." → [Docs MCP](/docs/mcp/docs-mcp)
-- All of the above. → Connect Lamatic MCP and Docs MCP to your assistant, and use MCP Node inside the flows it builds.
 
 
 ---
@@ -15488,7 +15362,7 @@ Source: https://lamatic.ai/docs/sdk/go.md
 This guide demonstrates how to integrate the Lamatic Go SDK with your Go applications to execute flows.
 
 <Callout type="info">
-  This is a **community-built** Go SDK for the Lamatic AI platform. The SDK is maintained under the [Lamatic organization](https://github.com/Lamatic/lamatic-sdk-go) on GitHub.
+  This is the official Go SDK, **v1.0.0**, maintained in the [Lamatic organization](https://github.com/Lamatic/lamatic-sdk-go) on GitHub. It has the same features as the [JavaScript SDK](/docs/sdk) and [Python SDK](/docs/sdk/python).
 </Callout>
 
 ## Installation
@@ -16907,7 +16781,7 @@ Source: https://lamatic.ai/docs/sdk/python.md
 This guide demonstrates how to integrate the Lamatic Python SDK into your Python applications to execute flows.
 
 <Callout type="info">
-  This SDK is in **early release** (v0.3.0). It has the same features as the [JavaScript SDK](/docs/sdk) and [Go SDK](/docs/sdk/go): running flows, streaming, and waiting for async results. None of the SDKs run agents: the platform's agent API is deprecated, so use flows instead.
+  This is the official Python SDK, **v1.0.0**. It has the same features as the [JavaScript SDK](/docs/sdk) and [Go SDK](/docs/sdk/go): running flows, streaming, and waiting for async results. None of the SDKs run agents: the platform's agent API is deprecated, so use flows instead.
 </Callout>
 
 ## Installation
@@ -18027,6 +17901,17 @@ Security researchers are required to provide detailed information about identifi
 3. An impact analysis outlining the potential risk  
 4. Supporting evidence such as screenshots, videos, or scripts  
 5. Recommendations for remediation  
+
+### Submit a Report
+
+Submit your report through our HackerOne form below.
+
+<iframe
+  src="https://hackerone.com/cda3ef79-05ba-4d48-9138-5da543d24bde/embedded_submissions/new?locale=en"
+  frameBorder="0"
+  title="Submit Vulnerability Report"
+  style={{ border: "none", width: "100%", height: "1000px" }}
+/>
 
 ## Response Times
 

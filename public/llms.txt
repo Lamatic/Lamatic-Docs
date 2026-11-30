@@ -36,7 +36,6 @@
 - [Templates](https://lamatic.ai/docs/templates.md): Templates in Lamatic.ai Studio
 - [Version Control](https://lamatic.ai/docs/version-control.md): Manage, preview, and duplicate previous versions of your flow in Lamatic AI.
 - [Vibe Build Overview](https://lamatic.ai/docs/vibe-build.md): Use the Vibe Build home to launch agents, pick templates, and connect data sources in Lamatic AI.
-- [Vulnerability Disclosure](https://lamatic.ai/docs/vulnerability-disclosure.md): At Lamatic, we believe in collaborating with the global security researcher community to enhance the security of our products.
 
 ## Concepts
 
@@ -163,8 +162,8 @@
 ## Mcp
 
 - [Lamatic Docs MCP](https://lamatic.ai/docs/mcp/docs-mcp.md): Query Lamatic.ai documentation instantly using AI, powered by RAG and Model Context Protocol.
-- [Lamatic MCP](https://lamatic.ai/docs/mcp/graph-mcp.md): Connect Claude, Cursor, VS Code or any MCP client to Lamatic at https://mcp.lamatic.ai/mcp. Sign in with OAuth, then build, deploy, run and debug your flows in natural language.
 - [MCP Overview](https://lamatic.ai/docs/mcp.md): Lamatic's three MCP products. Lamatic MCP (https://mcp.lamatic.ai/mcp) connects AI assistants to your projects, MCP Node lets flows call external MCP servers, and Docs MCP answers questions about Lamatic.
+- [Lamatic MCP](https://lamatic.ai/docs/mcp/lamatic-mcp.md): Connect Claude, Cursor, VS Code or any MCP client to Lamatic at https://mcp.lamatic.ai/mcp. Sign in with OAuth, then build, deploy, run and debug your flows in natural language.
 - [MCP Node](https://lamatic.ai/docs/mcp/mcp-node.md): Connect Lamatic flows to external MCP servers. Securely access third-party data sources and tools through the Model Context Protocol.
 
 ## Sdk

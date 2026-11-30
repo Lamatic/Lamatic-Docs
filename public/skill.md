@@ -28,7 +28,7 @@ Pick the right tool for the job:
 | Goal                                                           | Use                                                                    |
 | -------------------------------------------------------------- | ---------------------------------------------------------------------- |
 | Answer a question *about* Lamatic itself                       | [Docs MCP](https://docmcp.lamatic.ai/api/mcp) — hosted, no auth needed |
-| Run a deployed flow from natural language                      | [Graph MCP](https://lamatic.ai/docs/mcp/graph-mcp)                     |
+| Run a deployed flow from natural language                      | [Lamatic MCP](https://lamatic.ai/docs/mcp/lamatic-mcp)                     |
 | Manage projects / flows / credentials programmatically         | [CLI](https://lamatic.ai/docs/cli) or Enterprise API                   |
 | Call a flow from application code                              | [SDK](https://lamatic.ai/docs/sdk) (JS/TS, React, Next.js, Go)         |
 | Make raw GraphQL requests                                      | [API Integration](https://lamatic.ai/docs/api-integration)             |

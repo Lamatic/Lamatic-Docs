@@ -91,88 +91,68 @@ No token passes through the chat, and nothing is stored on the MCP server betwee
 
 To see, change or disconnect your connected assistants, open **[Connected apps](https://studio.lamatic.ai/pat)** in Lamatic Studio. Disconnecting takes effect within about 5 minutes for an assistant that is in the middle of a session.
 
-To work in a different organization, ask your assistant to run `graph_switch_organization` (or connect again), and pick the other organization on the sign-in page.
+To work in a different organization, ask your assistant to run `switch_organization` (or connect again), and pick the other organization on the sign-in page.
 
-Ask your assistant to run `graph_auth_status` at any time to see which organization, role and permissions the connection has, and which tools it can use.
+Ask your assistant to run `auth_status` at any time to see which organization, role and permissions the connection has, and which calls it can make.
 
 ---
 
 ## Tools
 
-Every project tool takes a `projectId`. Your assistant gets it from `graph_list_projects`, so you can refer to projects by name.
+Lamatic MCP has 22 tools. Related operations share one tool and take an `action` (for example `flows` with `action: "list"` or `"get"`), which keeps the list short enough for assistants to choose well. Tools that only read are always separate from tools that change things, so your client can confirm changes without asking about every read.
+
+Every project tool takes a `projectId`. Your assistant gets it from `projects`, so you can refer to projects by name.
 
 ### Account and projects
 
-| Tool | Description |
-|------|-------------|
-| `graph_auth_status` | Show the organization, role and permissions of this connection, and which tools it can use |
-| `graph_list_projects` | List the projects this connection can work in |
-| `graph_get_project` | Read one project's name, organization and settings |
-| `graph_switch_organization` | Reconnect to a different organization (signs in again) |
-| `graph_get_guide` | Read a built-in guide: `capabilities`, `conventions`, `troubleshooting`, `flow-template-chat` |
+| Tool | Actions | Description |
+| ---- | ------- | ----------- |
+| `auth_status` | | Show the organization, role and permissions of this connection, and which calls it can make |
+| `projects` | `list`, `get` | List the projects this connection can work in, or read one |
+| `switch_organization` | | Reconnect to a different organization (signs in again) |
+| `get_guide` | | Read a built-in guide: `capabilities`, `conventions`, `troubleshooting`, `flow-template-chat` |
 
 ### Flows
 
-| Tool | Description |
-|------|-------------|
-| `graph_list_flows` | List active flows with their input schemas |
-| `graph_load_flow_details` | Load one flow's details and input schema |
-| `graph_create_flow` | Create a flow from a node and edge graph |
-| `graph_update_flow` | Replace a flow's nodes and edges and/or its status (a full replace, not a merge) |
-| `graph_execute_flow` | Run a deployed flow with a payload |
-| `graph_generate_flow_skills` | Generate one Claude Skill per flow (what it does, when to use it, how to call it) |
+| Tool | Actions | Description |
+| ---- | ------- | ----------- |
+| `flows` | `list`, `get` | List active flows with their input schemas, or load one flow's full graph |
+| `create_flow` | | Create a flow from a node and edge graph |
+| `update_flow` | | Replace a flow's nodes and edges and/or its status (a full replace, not a merge) |
+| `run_flow` | `test`, `execute` | Run a flow's saved version without deploying, or its deployed version |
+| `generate_flow_skills` | | Generate one Claude Skill per flow (what it does, when to use it, how to call it) |
 
 ### Nodes and models
 
-| Tool | Description |
-|------|-------------|
-| `graph_list_nodes` | List the node types available for building flows |
-| `graph_get_node` | Get one node type's full configuration schema |
-| `graph_list_models` | List the model credentials configured in a project |
-| `graph_list_model_providers` | List supported model providers and the fields each one needs |
-| `graph_get_model_status` | Check whether a model is currently available |
-| `graph_create_model_credential` | Add a model provider credential. You enter the key on a Lamatic page, never in the chat |
+| Tool | Actions | Description |
+| ---- | ------- | ----------- |
+| `nodes` | `list`, `list_runnable`, `get` | List node types for building flows, list nodes that can run on their own, or get one node's configuration schema |
+| `run_node` | | Run a single node directly, outside a flow — for example post to Slack or scrape a page |
+| `models` | `list`, `providers`, `status` | List the model credentials in a project, the supported providers, or whether a model is available |
+| `create_model_credential` | | Add a model provider credential. You enter the key on a Lamatic page, never in the chat |
+| `list_secrets` | | List secret names (never values) to reference in flows |
 
-### Deployments
+### Deployments and logs
 
-Flow changes are not live until you deploy.
+| Tool | Actions | Description |
+| ---- | ------- | ----------- |
+| `deploy` | | Deploy the project's flows (runs in the background) |
+| `deployments` | `list`, `get` | List the project's deployments, or get one's status, changes and duration |
+| `logs` | `list`, `trace`, `trace_children` | Fetch execution logs, or a run's node-by-node trace |
+| `set_logging` | | Turn execution logging on or off (takes effect after the next deployment) |
 
-| Tool | Description |
-|------|-------------|
-| `graph_trigger_deployment` | Deploy the project's current flows (runs in the background) |
-| `graph_get_deployment` | Get one deployment's status, what changed and how long it took |
-| `graph_list_deployments` | List the project's deployments |
+### Data
 
-### Logs
+| Tool | Actions | Description |
+| ---- | ------- | ----------- |
+| `database` | `list_tables`, `describe_table` | List the tables in the project's D1 database, or a table's columns |
+| `database_write` | `query`, `create_table`, `drop_table` | Run a SQL query, or create or delete a table |
+| `vector_store` | `search`, `list_collections`, `get_collection`, `list_records`, `get_record` | Search a VectorDB collection, ranked by relevance, or browse collections and records |
+| `vector_store_write` | `create_collection`, `update_record`, `delete_collection` | Create or delete a collection, or update a record |
 
-| Tool | Description |
-|------|-------------|
-| `graph_get_logs` | Fetch execution logs for a project |
-| `graph_enable_logs` | Turn execution logging on (takes effect after the next deployment) |
-| `graph_disable_logs` | Turn execution logging off (takes effect after the next deployment) |
-
-### D1 database
-
-| Tool | Description |
-|------|-------------|
-| `graph_d1_list_tables` | List the tables in the project's D1 database |
-| `graph_d1_get_table_columns` | Get a table's columns |
-| `graph_d1_create_table` | Create a table |
-| `graph_d1_drop_table` | Delete a table |
-| `graph_d1_execute_query` | Run a SQL query |
-
-### VectorDB
-
-| Tool | Description |
-|------|-------------|
-| `graph_vectordb_list_collections` | List collections |
-| `graph_vectordb_get_collection` | Get a collection's properties and record count |
-| `graph_vectordb_create_collection` | Create a collection |
-| `graph_vectordb_delete_collection` | Delete a collection |
-| `graph_vectordb_list_records` | List records in a collection |
-| `graph_vectordb_get_record` | Get one record by ID |
-| `graph_vectordb_search` | Search a collection, ranked by relevance |
-| `graph_vectordb_update_record` | Update a record's fields |
+<Callout type="info">
+  Before version 4.0 these tools had a `graph_` prefix and there were 43 of them (for example `graph_list_flows`, now `flows` with `action: "list"`). If you wrote prompts or allowlists against the old names, update them.
+</Callout>
 
 The tools you see depend on the permissions you approved. A read-only connection, for example, does not get the tools that change anything.
 
@@ -190,7 +170,7 @@ Clients that support MCP prompts show these as slash commands:
 
 ## Supported flow triggers
 
-`graph_execute_flow` can run flows with these triggers:
+`run_flow` can run flows with these triggers:
 
 | Trigger | Supported |
 |---------|-----------|
@@ -232,6 +212,6 @@ why did the last run of the Onboarding flow fail?
 ## Links
 
 - [Connected apps](https://studio.lamatic.ai/pat) in Lamatic Studio
-- [GitHub repository](https://github.com/Lamatic/GraphMCP-Lamatic)
+- [GitHub repository](https://github.com/Lamatic/lamatic-mcp)
 - [Docs MCP](/docs/mcp/docs-mcp): ask questions about Lamatic from your AI assistant
 - [MCP Node](/docs/mcp/mcp-node): call external MCP servers from inside a flow

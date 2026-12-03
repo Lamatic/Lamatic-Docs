@@ -3,7 +3,7 @@ export default {
     title: "Overview",
     type: "doc",
   },
-  "graph-mcp": {
+  "lamatic-mcp": {
     title: "Lamatic MCP",
     type: "doc",
   },

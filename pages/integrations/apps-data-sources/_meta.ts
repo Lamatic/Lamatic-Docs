@@ -1,6 +1,8 @@
 export default {
   "airtable": { "title": "Airtable", "type": "doc" },
   "aws-s3": { "title": "AWS S3", "type": "doc" },
+  "browser-use": { "title": "Browser Use", "type": "doc" },
+  "browserbase": { "title": "Browserbase", "type": "doc" },
   "firecrawl": { "title": "Firecrawl (Crawler / Scraper)", "type": "doc" },
   "github": { "title": "GitHub", "type": "doc" },
   "gmail": { "title": "Gmail", "type": "doc" },

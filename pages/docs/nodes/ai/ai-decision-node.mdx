@@ -1,0 +1,359 @@
+---
+title: AI Decision Node
+description: Ask a decision model yes/no, choice, and score questions about text or JSON, and pass the answers and their probabilities to the next node.
+type: AI
+order: 5
+---
+
+import { NodeOverview } from "@/components/NodeOverview";
+import { NodeTypeInfo } from "@/components/NodeTypeInfo";
+
+# AI Decision Node
+
+<NodeOverview slug="ai-decision-node" type="ai" />
+
+## Overview
+
+The AI Decision node asks a decision model questions about some content, such as a support ticket. It sends all the questions in one request and passes the answers to the next node. A decision model answers with a typed value and probabilities instead of free text, so there is no reply to parse. Lamatic supports [OpenAI Decisions](https://developers.openai.com/api/docs/guides/decisions) and [TypeSafe Jev](https://docs.typesafe.ai).
+
+Each question has one of three types:
+
+| Type | What you ask | What you get back |
+| --- | --- | --- |
+| **Yes/no** | Is a statement about the content true? | `probability`, the chance that the statement is true, from 0 to 1 |
+| **Choice** | Which of your choices fits the content? | `choice`, one of your values, with `confidence` and `probabilities` |
+| **Score** | Where does the content sit on your ordered levels? | `score`, a position on your levels, with `confidence` and `probabilities` |
+
+The node doesn't branch the flow. Later nodes read each answer by its answer name. To send the flow down different paths, add a [Condition node](/docs/nodes/logic/condition-node) after it.
+
+![An AI Decision node with three questions about a support ticket, next to the test output with the answers](../img/ai-decision/ai-decision-result.png)
+
+<NodeTypeInfo
+  batchTrigger={false}
+  eventTrigger={false}
+  action={true}
+  description="This node is an Action node that asks a decision model questions about content and passes the answers to the next node."
+/>
+
+## Features
+
+- You can ask yes/no, choice, and score questions about the same content.
+- Each answer has a name, such as `is_bug`, that later nodes use to read it.
+- The questions and the output stay the same when you switch between supported models.
+- Each run reports its token counts and an estimated cost in `_meta`.
+- Lamatic checks your questions, and checks that the selected model supports them, before it calls the model.
+- If the model skips a question, refuses, or answers outside your choices or levels, the node fails with an error that names the question.
+
+## What can I build?
+
+- Support ticket triage that flags bugs, picks the owning team, and rates urgency in one step.
+- Lead qualification that checks fit, picks a segment, and scores buying intent.
+- Content moderation that checks a post against a policy and scores how serious a problem is.
+- A quality check that scores a reply from a [Generate Text](/docs/nodes/ai/generate-text-node) node for tone before it reaches a customer.
+
+## Prerequisites
+
+- A credential for OpenAI or TypeSafe in your project. These providers offer the decision models that Lamatic supports.
+  - To add an OpenAI key, follow the [OpenAI setup](/integrations/models/open-ai).
+  - To get a TypeSafe key, see the [TypeSafe documentation](https://docs.typesafe.ai).
+- Content to evaluate, typed in or taken from an earlier node.
+
+You can also add the credential from the node. In **Decision Model**, open the credential list and click **Add Provider**. Studio lists only the providers that offer a decision model.
+
+<Callout type="info">
+A run or a **Test** that calls the provider uses your key, and the provider may charge your account for the call. When your settings fail Lamatic's checks, the run stops before that call. For what each model supports and what it costs, see [OpenAI Decisions](https://developers.openai.com/api/docs/guides/decisions) and the [TypeSafe documentation](https://docs.typesafe.ai).
+</Callout>
+
+## Setup
+
+1. In the node picker, open **AI** and select **AI Decision**.
+2. In **Decision Model**, select a credential, and then select a model. The list shows only models that support decisions. If the model can't answer your questions, Studio shows a warning under the field.
+3. In **Content to evaluate**, enter the text or JSON to evaluate. To use data from an earlier node, insert a variable, such as `{{triggerNode_1.output.ticket}}`.
+4. Under **Questions**, keep the three example questions, edit them, or add your own. See [Questions](#questions).
+5. Click **Test**. The test output shows each answer, the token counts, and the estimated cost.
+6. Read the answers in a later node. See [Use the answers in later nodes](#use-the-answers-in-later-nodes).
+
+## Question examples
+
+### Triage a support ticket
+
+A new AI Decision node starts with three example questions about a support ticket:
+
+| Type | Answer name | Question | Choices or levels |
+| --- | --- | --- | --- |
+| Yes/no | `is_bug` | Is the customer reporting a software defect? | None |
+| Choice | `team` | Which team should own this ticket? | `payments`, `frontend`, `other` |
+| Score | `urgency` | How urgent is this ticket? | `low`, `medium`, `high` |
+
+To try them, paste this ticket into **Content to evaluate** and click **Test**:
+
+```text
+Hi team, since this morning none of our customers can finish checkout. The Pay Now button spins forever and valid cards come back as declined. This is blocking every sale today. Order #48213.
+```
+
+The ticket describes a checkout failure that blocks every sale. Expect a high `is_bug` probability, `payments` for `team`, and an `urgency` score near `2`, which is `high`. A test run on TypeSafe `jev-latest` in November 2026 returned `0.89`, `payments`, and `2`. Other models may return different numbers. The full output is in [Example output](#example-output).
+
+### Moderate a comment
+
+Open **Advanced JSON** under **Questions** and replace the JSON with these two questions:
+
+```json
+[
+  {
+    "type": "predicate",
+    "name": "breaks_policy",
+    "instructions": "Does this comment insult or threaten a person?"
+  },
+  {
+    "type": "score",
+    "name": "harm",
+    "instructions": "How harmful is this comment?",
+    "levels": [
+      { "label": "harmless", "description": "No insults and no threats." },
+      { "label": "rude", "description": "Insults a person but makes no threat." },
+      { "label": "threatening", "description": "Threatens a person." }
+    ]
+  }
+]
+```
+
+Test them with this comment:
+
+```text
+Thanks for the quick fix. Checkout works again.
+```
+
+The comment is friendly. Expect a low `breaks_policy` probability and a `harm` score near `0`, which is `harmless`.
+
+### Tips for writing questions
+
+- Give each choice and level a short description. Lamatic sends the descriptions to the model with the question.
+- Use a Choice question when the options have no order, such as teams. Use a Score question when they do, such as urgency.
+- List levels from lowest to highest. The first level is score `0`.
+
+## Configuration Reference
+
+| Field | Description | Required | Default |
+| --- | --- | --- | --- |
+| **Name** | The node's name in the flow. | No | `AI Decision` |
+| **Decision Model** | Select a decision model, such as `gpt-6-luna` (OpenAI) or `jev-latest` (TypeSafe). The list shows only models that support decisions. A node uses one model. Fallback to a second model is not supported. | Yes | None |
+| **Content to evaluate** | Text or JSON to evaluate, such as a support ticket. You can use variables from previous nodes. | Yes | Empty |
+| **Questions** | Add questions about the content. Each answer is saved under its answer name so you can use it in later nodes. | Yes | Three example questions: `is_bug`, `team`, and `urgency` |
+
+### Questions
+
+Each question is a card in the **Questions** editor. Click **Add question** to add a card, and click the trash icon to remove one. A new question starts as a **Yes/no** question.
+
+| Field | Description | Rules |
+| --- | --- | --- |
+| Question type | The menu at the top of the card: **Yes/no**, **Choice**, or **Score**. | Required |
+| **Answer name** | The key for this answer in the output, such as `is_bug`. | Required. Starts with a letter or an underscore. Uses only letters, numbers, underscores, and hyphens. Unique in the node. `__proto__` is reserved. |
+| **Question** | What the model answers about the content. | Required |
+| **Choices** | Choice questions only. Each row has a value and an optional description. Click **Add choice** to add a row. | At least 2 rows. Each value is unique in the question. |
+| **Levels, lowest first** | Score questions only. Each row has a label and an optional description. Use the arrows to move a level up or down. Click **Add level** to add a row. | At least 2 rows. Each label is unique in the question. |
+
+![The Questions editor with a Choice question and a Score question](../img/ai-decision/question-editor.png)
+
+#### Advanced JSON
+
+Click **Advanced JSON** to edit the questions as JSON in the **Questions JSON** editor. The JSON uses these keys:
+
+- `type` is `predicate` for Yes/no, `choice` for Choice, or `score` for Score.
+- `name` is the answer name.
+- `instructions` is the question.
+- `choices` is a list of objects, each with a `value` and an optional `description`.
+- `levels` is a list of objects, each with a `label` and an optional `description`, lowest first.
+
+These are the default questions:
+
+```json
+[
+  {
+    "type": "predicate",
+    "name": "is_bug",
+    "instructions": "Is the customer reporting a software defect?"
+  },
+  {
+    "type": "choice",
+    "name": "team",
+    "instructions": "Which team should own this ticket?",
+    "choices": [
+      { "value": "payments", "description": "Checkout, billing, or payments." },
+      { "value": "frontend", "description": "Rendering or browser issues." },
+      { "value": "other", "description": "Anything else." }
+    ]
+  },
+  {
+    "type": "score",
+    "name": "urgency",
+    "instructions": "How urgent is this ticket?",
+    "levels": [
+      { "label": "low", "description": "Can wait for the next release." },
+      { "label": "medium", "description": "Should be fixed this week." },
+      { "label": "high", "description": "Blocking revenue right now." }
+    ]
+  }
+]
+```
+
+If the JSON is not valid, Studio hides the form and shows `These questions can't be shown as a form. Fix the JSON below to edit them here.` Fix the JSON to bring the form back.
+
+### Model checks
+
+Before Lamatic calls the model, it checks the selected model against your questions. The check fails if the model:
+
+- doesn't support a question type that you use
+- doesn't accept your content as text or as JSON
+- allows fewer questions per request than you configured
+- allows fewer levels than one of your score questions has
+
+When a check fails, Studio shows a warning under **Decision Model**, and a run stops with an error. For the limits of each model, see the provider's documentation.
+
+## Output
+
+The node returns two outputs: **Answers** (`answers`) and **Model and usage** (`_meta`).
+
+### `answers`
+
+An object with one entry for each question, keyed by answer name. The `type` of each entry tells you which fields it has.
+
+| `type` | Field | Description |
+| --- | --- | --- |
+| `predicate` | `probability` | The chance that the statement is true, from 0 to 1. |
+| `choice` | `choice` | The value that the model picked. |
+| `choice` | `confidence` | The model's confidence in its pick, from 0 to 1. |
+| `choice` | `probabilities` | A probability for each choice, keyed by value. |
+| `score` | `score` | The position on your levels. `0` is the first level. The highest possible score is the number of levels minus 1. |
+| `score` | `confidence` | The model's confidence in its score, from 0 to 1. |
+| `score` | `probabilities` | A probability for each level, keyed by label. |
+
+A `score` can be a decimal that falls between two levels, such as `1.1`. To act on a level in a later node, compare the score with a threshold, such as `1.5`, instead of an exact value.
+
+### `_meta`
+
+| Field | Description |
+| --- | --- |
+| `model_name` | The model that answered. |
+| `model_provider` | The provider of the model. |
+| `prompt_tokens` | Input tokens, as reported by the provider. |
+| `completion_tokens` | Output tokens, as reported by the provider. |
+| `total_tokens` | `prompt_tokens` plus `completion_tokens`. |
+| `total_cost` | An estimate of the call's cost in US dollars, from the input token count and Lamatic's price for the model. It doesn't apply cached-input discounts, so your provider's bill may differ. |
+
+The token fields appear only when the provider reports usage. `total_cost` appears only when Lamatic has a price for the model.
+
+### Example output
+
+This is the output of the [ticket example](#triage-a-support-ticket), from a test run on TypeSafe `jev-latest` in production Studio in November 2026:
+
+```json
+{
+  "answers": {
+    "is_bug": { "type": "predicate", "probability": 0.89 },
+    "team": {
+      "type": "choice",
+      "choice": "payments",
+      "confidence": 1,
+      "probabilities": { "payments": 1, "frontend": 0, "other": 0 }
+    },
+    "urgency": {
+      "type": "score",
+      "score": 2,
+      "confidence": 1,
+      "probabilities": { "low": 0, "medium": 0, "high": 1 }
+    }
+  },
+  "_meta": {
+    "model_name": "jev-latest",
+    "model_provider": "typesafe",
+    "prompt_tokens": 447,
+    "completion_tokens": 70,
+    "total_tokens": 517,
+    "total_cost": 0.000018774
+  }
+}
+```
+
+### Use the answers in later nodes
+
+Read an answer with the node ID, `output.answers`, the answer name, and the field:
+
+```text
+{{aiDecisionNode_320.output.answers.is_bug.probability}}
+{{aiDecisionNode_320.output.answers.team.choice}}
+{{aiDecisionNode_320.output.answers.urgency.score}}
+```
+
+Replace `aiDecisionNode_320` with the ID of your node. Studio shows the ID under the node name at the top of the settings panel. For more about variables, see [Variables](/docs/flows/variables).
+
+## Low-Code Example
+
+To edit a flow as YAML, click **Config** in the flow editor's top bar. Add this node under `nodes`. It evaluates a trigger field named `ticket` with the default questions. The YAML leaves the model unselected, so select a credential and a model in **Decision Model** after you add the node. For the YAML format, see [Flow Config](/docs/flows/flow-config).
+
+```yaml
+- nodeId: aiDecisionNode_320
+  nodeType: aiDecisionNode
+  nodeName: AI Decision
+  values:
+    decisionModelName:
+      - configName: configA
+        type: decision/text
+        provider_name: ""
+        credential_name: ""
+        params: {}
+    decisionInput: "{{triggerNode_1.output.ticket}}"
+    questions: |-
+      [
+        {
+          "type": "predicate",
+          "name": "is_bug",
+          "instructions": "Is the customer reporting a software defect?"
+        },
+        {
+          "type": "choice",
+          "name": "team",
+          "instructions": "Which team should own this ticket?",
+          "choices": [
+            { "value": "payments", "description": "Checkout, billing, or payments." },
+            { "value": "frontend", "description": "Rendering or browser issues." },
+            { "value": "other", "description": "Anything else." }
+          ]
+        },
+        {
+          "type": "score",
+          "name": "urgency",
+          "instructions": "How urgent is this ticket?",
+          "levels": [
+            { "label": "low", "description": "Can wait for the next release." },
+            { "label": "medium", "description": "Should be fixed this week." },
+            { "label": "high", "description": "Blocking revenue right now." }
+          ]
+        }
+      ]
+  needs:
+    - triggerNode_1
+```
+
+## Troubleshooting
+
+Each error names the problem. Find the text from the error in the left column.
+
+| Error text | Solution |
+| --- | --- |
+| `select a provider`, `select a model`, or `select a credential` | **Decision Model** is incomplete. Select a credential and a model. |
+| `select a specific decision model` | The node uses the platform default model. Select a decision model in **Decision Model**. |
+| `use one decision model, fallback between models is not supported` | The node has more than one model configuration. Keep one. |
+| `is not set up for decisions. Choose another model or contact support.` | The selected model has no decision support in Lamatic. Select a model from the **Decision Model** list. |
+| `does not support yes/no questions.`, `does not support choice questions.`, or `does not support score questions.` | The model can't answer that question type. Change the question type, or select another model. |
+| `accepts at most` and `questions per request` | The node has more questions than the model accepts in one request. Split the questions across two AI Decision nodes, or select a model that accepts more questions. |
+| `accepts at most` and `score levels` | A score question has more levels than the model accepts. Remove levels from the question that the error names, or select a model that accepts more levels. |
+| `must not be empty` or `must be non-empty text or JSON` | **Content to evaluate** is empty, or its variable resolved to nothing. Check the field and the variable. |
+| `question names must be unique` | Two questions share an answer name. Rename one of them. |
+| `options must be unique` | Two choices or two levels in one question share a value or a label. Rename one of them. |
+| `needs at least 2 choices` or `needs at least 2 levels` | Add a choice or a level to that question. |
+| `must start with a letter or underscore` | Rename the answer name. Use only letters, numbers, underscores, and hyphens. |
+| `expected array`, or the editor shows `These questions can't be shown as a form.` | The Questions JSON is not valid. Fix it in **Advanced JSON**. |
+| `401` followed by a message about the API key | The provider rejected the key. Update the credential with a valid key. |
+| `No answer returned for question`, `returned no probabilities`, or `has no choice` | The model's answer didn't fit the question. Make the question and its options clearer, and then test again. |
+| `The decision model refused to answer question` | The model declined to answer. Reword the question, or check the content. |
+| `Unexpected response from` | The provider's reply didn't have the expected format. Contact Lamatic support with the full error. |

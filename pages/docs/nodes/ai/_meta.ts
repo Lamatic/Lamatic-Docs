@@ -15,6 +15,10 @@ export default {
     "title": "Classifier Node",
     "type": "doc"
   },
+  "ai-decision-node": {
+    "title": "AI Decision Node",
+    "type": "doc"
+  },
   "rag-node": {
     "title": "RAG Node",
     "type": "doc"

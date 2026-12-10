@@ -15,7 +15,7 @@ import { Button } from '@/components/ui/button'
 There is nothing to install and no API key to copy. You sign in with your Lamatic account in the browser (OAuth 2.1 with PKCE), and the client keeps its own short-lived tokens that refresh automatically.
 
 <Callout type="warning">
-  **Using `@lamatic/mcp` 1.x, `@lamatic/graph-mcp` or `@lamatic/dev-mcp` from npm?** Those packages, and the `graph_auth_login` / `dev_auth_login` tools that took an org API key (`lt-org-…`) and project API key (`lt-mmup-…`), are deprecated. Remove them from your MCP config and connect to `https://mcp.lamatic.ai/mcp` instead.
+  **Using `@lamatic/mcp` 1.x, `@lamatic/graph-mcp` or `@lamatic/dev-mcp` from npm?** Those packages, and the `graph_auth_login` / `dev_auth_login` tools that took an org API key (`lt-org-…`) and project API key (`lt-mmup-…`), are deprecated. Remove them from your MCP config and connect to `https://mcp.lamatic.ai/mcp` instead. `npx -y @lamatic/mcp` now installs 4.x, which ignores the 1.x settings; to keep 1.x running until you switch, use `npx -y @lamatic/mcp@1`.
 </Callout>
 
 ---

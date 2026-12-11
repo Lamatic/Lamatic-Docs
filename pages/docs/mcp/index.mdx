@@ -21,7 +21,7 @@ Lamatic ships three MCP products, each covering a different direction of the pro
 
 ### Lamatic MCP: work on your projects from any AI assistant
 
-[Lamatic MCP](/docs/mcp/lamatic-mcp) (formerly Graph MCP) connects Claude, Cursor, VS Code or any MCP client to your Lamatic organization. Add `https://mcp.lamatic.ai/mcp` to your client and sign in with your Lamatic account. Your assistant can then list projects, create and edit flows, deploy them, run them, read logs, and work with D1 and VectorDB.
+[Lamatic MCP](/docs/mcp/lamatic-mcp) (formerly Graph MCP) connects Claude, Cursor, VS Code or any MCP client to your Lamatic organization. Add `https://mcp.lamatic.ai/mcp` to your client and sign in with your Lamatic account. Your assistant can then list projects, create and edit flows, deploy them, run them, read logs, work with D1 and VectorDB, and search the docs and starter kits. To run it locally instead, use `npx -y @lamatic/mcp` with a personal access token.
 
 **Use it when** you want an AI assistant to build or drive your flows. For example, a developer in Cursor asking for a new flow, deploying it, and running it to check the result.
 
@@ -33,7 +33,7 @@ The [MCP Node](/docs/mcp/mcp-node) connects your Lamatic flow to an existing MCP
 
 ### Docs MCP: query Lamatic docs from any AI assistant
 
-[Docs MCP](/docs/mcp/docs-mcp) is a hosted MCP server that Lamatic maintains. It indexes [lamatic.ai/docs](https://lamatic.ai/docs) into a RAG pipeline and exposes a `query_docs` tool. Any MCP client can ask natural-language questions about Lamatic and get answers with references. No setup, no API key.
+[Docs MCP](/docs/mcp/docs-mcp) is a hosted MCP server that Lamatic maintains. It indexes [lamatic.ai/docs](https://lamatic.ai/docs) into a RAG pipeline and exposes a `query_docs` tool. Any MCP client can ask natural-language questions about Lamatic and get answers with references. No setup, no API key, no Lamatic account. It also runs locally as `npx -y @lamatic/docs-mcp`.
 
 **Use it when** you want your AI assistant to answer questions about Lamatic itself (its nodes, agents, integrations and error messages) instead of you searching the docs manually.
 

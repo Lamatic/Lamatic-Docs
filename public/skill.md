@@ -28,7 +28,7 @@ Pick the right tool for the job:
 | Goal                                                           | Use                                                                    |
 | -------------------------------------------------------------- | ---------------------------------------------------------------------- |
 | Answer a question *about* Lamatic itself                       | [Docs MCP](https://docmcp.lamatic.ai/api/mcp) — hosted, no auth needed |
-| Run a deployed flow from natural language                      | [Lamatic MCP](https://lamatic.ai/docs/mcp/lamatic-mcp)                     |
+| Build, deploy, run and debug flows from an AI assistant        | [Lamatic MCP](https://lamatic.ai/docs/mcp/lamatic-mcp) — `https://mcp.lamatic.ai/mcp`, sign in with OAuth |
 | Manage projects / flows / credentials programmatically         | [CLI](https://lamatic.ai/docs/cli) or Enterprise API                   |
 | Call a flow from application code                              | [SDK](https://lamatic.ai/docs/sdk) (JS/TS, React, Next.js, Go)         |
 | Make raw GraphQL requests                                      | [API Integration](https://lamatic.ai/docs/api-integration)             |
@@ -39,7 +39,7 @@ Pick the right tool for the job:
 Two key types:
 
 - **Project API key** — scoped to one project. Used to trigger flows from an app. Header: `Authorization: Bearer <key>` plus `x-project-id: <project-id>`.
-- **Enterprise API key** — scoped to the whole organization (prefix `lt-org-...`). Used for managing org-level resources. Required by the CLI, Graph MCP, and Dev MCP.
+- **Enterprise API key** — scoped to the whole organization (prefix `lt-org-...`). Used for managing org-level resources. Required by the CLI. Lamatic MCP does not use API keys: it signs in with OAuth, or takes a personal access token (`LAMATIC_PAT`) when run locally.
 
 Never log, print, or commit either key. If a user pastes one in chat, treat it as sensitive.
 

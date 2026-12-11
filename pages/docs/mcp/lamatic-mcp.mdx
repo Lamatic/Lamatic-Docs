@@ -22,6 +22,8 @@ There is nothing to install and no API key to copy. You sign in with your Lamati
 
 ## Connect
 
+In Lamatic Studio, **[AI Assistants](https://studio.lamatic.ai)** in the sidebar shows the setup for your client, ready to copy.
+
 <div className="flex flex-wrap gap-3 my-4">
   <Button variant="outline" size="sm" asChild>
     <a href="https://cursor.com/en/install-mcp?name=lamatic&config=eyJ1cmwiOiJodHRwczovL21jcC5sYW1hdGljLmFpL21jcCJ9" target="_blank" rel="noreferrer">Add to Cursor</a>
@@ -76,6 +78,30 @@ Use the **Add to VS Code** button above, or add this to `.vscode/mcp.json`:
 
 Any client that supports remote (Streamable HTTP) MCP servers with OAuth works. Add `https://mcp.lamatic.ai/mcp` as the server URL.
 
+### Run it locally (npm)
+
+To run the server on your machine instead, use the [`@lamatic/mcp`](https://www.npmjs.com/package/@lamatic/mcp) package with a personal access token. Create one at **[studio.lamatic.ai/pat/new](https://studio.lamatic.ai/pat/new)**: pick a project and permissions, and Studio shows the config for your client. A token covers one project.
+
+```json
+{
+  "mcpServers": {
+    "lamatic": {
+      "command": "npx",
+      "args": ["-y", "@lamatic/mcp"],
+      "env": { "LAMATIC_PAT": "lam_pat_..." }
+    }
+  }
+}
+```
+
+For Claude Code:
+
+```bash
+claude mcp add lamatic -e LAMATIC_PAT=lam_pat_... -- npx -y @lamatic/mcp
+```
+
+The `docs` and `kits` tools work even before you add a token.
+
 ---
 
 ## Signing in and permissions
@@ -99,7 +125,7 @@ Ask your assistant to run `auth_status` at any time to see which organization, r
 
 ## Tools
 
-Lamatic MCP has 22 tools. Related operations share one tool and take an `action` (for example `flows` with `action: "list"` or `"get"`), which keeps the list short enough for assistants to choose well. Tools that only read are always separate from tools that change things, so your client can confirm changes without asking about every read.
+Lamatic MCP has 24 tools. Related operations share one tool and take an `action` (for example `flows` with `action: "list"` or `"get"`), which keeps the list short enough for assistants to choose well. Tools that only read are always separate from tools that change things, so your client can confirm changes without asking about every read.
 
 Every project tool takes a `projectId`. Your assistant gets it from `projects`, so you can refer to projects by name.
 
@@ -111,6 +137,13 @@ Every project tool takes a `projectId`. Your assistant gets it from `projects`, 
 | `projects` | `list`, `get` | List the projects this connection can work in, or read one |
 | `switch_organization` | | Reconnect to a different organization (signs in again) |
 | `get_guide` | | Read a built-in guide: `capabilities`, `conventions`, `troubleshooting`, `flow-template-chat` |
+
+### Docs and starter kits
+
+| Tool | Actions | Description |
+| ---- | ------- | ----------- |
+| `docs` | `search`, `read` | Search the Lamatic docs, or read a page in full |
+| `kits` | `list`, `search`, `get`, `get_flow` | Browse [AgentKit](https://github.com/Lamatic/AgentKit) starter kits, bundles and templates, and read their flows |
 
 ### Flows
 
@@ -189,6 +222,14 @@ Running a flow needs an active project API key in Studio. Lamatic uses it on the
 
 ```
 list my Lamatic projects
+```
+
+```
+how do I run a flow on a schedule?
+```
+
+```
+find a starter kit for a customer support agent
 ```
 
 ```

@@ -68,6 +68,25 @@ For Claude Desktop specifically, the config file lives at:
 
 Restart the client after saving. You should see a 🔌 tools icon in the chat input.
 
+### Run it locally (npm)
+
+The same tools are on npm as [`@lamatic/docs-mcp`](https://www.npmjs.com/package/@lamatic/docs-mcp). It needs no configuration:
+
+```json
+{
+  "mcpServers": {
+    "lamatic-docs": {
+      "command": "npx",
+      "args": ["-y", "@lamatic/docs-mcp"]
+    }
+  }
+}
+```
+
+<Callout type="info">
+  Have a Lamatic account? [Lamatic MCP](/docs/mcp/lamatic-mcp) includes docs and starter kit tools too, alongside tools to build, deploy and run your flows, so you need only one server.
+</Callout>
+
 ---
 
 ## Available Tools
@@ -118,7 +137,7 @@ Your Question
       ↓
 MCP Client (Claude / Cursor)
       ↓
-docmcp.lamatic.ai/mcp/api
+docmcp.lamatic.ai/api/mcp
       ↓
 Lamatic RAG Flow
       ↓

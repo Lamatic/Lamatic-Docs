@@ -22,6 +22,8 @@ There is nothing to install and no API key to copy. You sign in with your Lamati
 
 ## Connect
 
+In Lamatic Studio, **[AI Assistants](https://studio.lamatic.ai)** in the sidebar shows the setup for your client, ready to copy.
+
 <div className="flex flex-wrap gap-3 my-4">
   <Button variant="outline" size="sm" asChild>
     <a href="https://cursor.com/en/install-mcp?name=lamatic&config=eyJ1cmwiOiJodHRwczovL21jcC5sYW1hdGljLmFpL21jcCJ9" target="_blank" rel="noreferrer">Add to Cursor</a>
@@ -76,6 +78,30 @@ Use the **Add to VS Code** button above, or add this to `.vscode/mcp.json`:
 
 Any client that supports remote (Streamable HTTP) MCP servers with OAuth works. Add `https://mcp.lamatic.ai/mcp` as the server URL.
 
+### Run it locally (npm)
+
+To run the server on your machine instead, use the [`@lamatic/mcp`](https://www.npmjs.com/package/@lamatic/mcp) package with a personal access token. Create one at **[studio.lamatic.ai/pat/new](https://studio.lamatic.ai/pat/new)**: pick a project and permissions, and Studio shows the config for your client. A token covers one project.
+
+```json
+{
+  "mcpServers": {
+    "lamatic": {
+      "command": "npx",
+      "args": ["-y", "@lamatic/mcp"],
+      "env": { "LAMATIC_PAT": "lam_pat_..." }
+    }
+  }
+}
+```
+
+For Claude Code:
+
+```bash
+claude mcp add lamatic -e LAMATIC_PAT=lam_pat_... -- npx -y @lamatic/mcp
+```
+
+The `docs` and `kits` tools work even before you add a token.
+
 ---
 
 ## Signing in and permissions
@@ -99,7 +125,7 @@ Ask your assistant to run `auth_status` at any time to see which organization, r
 
 ## Tools
 
-Lamatic MCP has 22 tools. Related operations share one tool and take an `action` (for example `flows` with `action: "list"` or `"get"`), which keeps the list short enough for assistants to choose well. Tools that only read are always separate from tools that change things, so your client can confirm changes without asking about every read.
+Lamatic MCP has 25 tools. Related operations share one tool and take an `action` (for example `flows` with `action: "list"` or `"get"`), which keeps the list short enough for assistants to choose well. Tools that only read are always separate from tools that change things, so your client can confirm changes without asking about every read.
 
 Every project tool takes a `projectId`. Your assistant gets it from `projects`, so you can refer to projects by name.
 
@@ -112,12 +138,20 @@ Every project tool takes a `projectId`. Your assistant gets it from `projects`, 
 | `switch_organization` | | Reconnect to a different organization (signs in again) |
 | `get_guide` | | Read a built-in guide: `capabilities`, `conventions`, `troubleshooting`, `flow-template-chat` |
 
+### Docs and starter kits
+
+| Tool | Actions | Description |
+| ---- | ------- | ----------- |
+| `docs` | `search`, `read` | Search the Lamatic docs, or read a page in full |
+| `kits` | `list`, `search`, `get`, `get_flow` | Browse [AgentKit](https://github.com/Lamatic/AgentKit) starter kits, bundles and templates, and read their flows |
+
 ### Flows
 
 | Tool | Actions | Description |
 | ---- | ------- | ----------- |
-| `flows` | `list`, `get` | List active flows with their input schemas, or load one flow's full graph |
+| `flows` | `list`, `get`, `search` | List active flows with their input schemas, load one flow's full graph, or find text (or calls to another flow) inside node values |
 | `create_flow` | | Create a flow from a node and edge graph |
+| `edit_flow` | `patch_node`, `rename` | Change fields on one node without sending the whole flow, or rename a flow. Takes effect after the next deployment |
 | `update_flow` | | Replace a flow's nodes and edges and/or its status (a full replace, not a merge) |
 | `run_flow` | `test`, `execute` | Run a flow's saved version without deploying, or its deployed version |
 | `generate_flow_skills` | | Generate one Claude Skill per flow (what it does, when to use it, how to call it) |
@@ -151,8 +185,15 @@ Every project tool takes a `projectId`. Your assistant gets it from `projects`, 
 | `vector_store_write` | `create_collection`, `update_record`, `delete_collection` | Create or delete a collection, or update a record |
 
 <Callout type="info">
-  Before version 4.0 these tools had a `graph_` prefix and there were 43 of them (for example `graph_list_flows`, now `flows` with `action: "list"`). If you wrote prompts or allowlists against the old names, update them.
+  Before version 4.0 these tools had a `graph_` prefix and there were 43 of them (for example `graph_list_flows`, now `flows` with `action: "list"`). If you wrote prompts or allowlists against the old names, update them. A call to an old name is answered with the name to use instead.
 </Callout>
+
+### Limits
+
+- A flow run is stopped after 60 minutes.
+- `logs` with `action: "list"` returns up to 100 runs per page. A date range can span at most 7 days on Starter and 30 days on Pro and trial projects.
+- Logs are kept for 30 days on Starter, 60 days on Pro and 365 days on Enterprise. To open an older run, pass `startDate` and `endDate` around it to `trace` and to `trace_children`.
+- The S3 node's **List Files in Folder** returns up to 10,000 files per run. When there are more, the result has `truncated: true` and `nextStartAfter`; put that value in **Start After** to read the next batch.
 
 The tools you see depend on the permissions you approved. A read-only connection, for example, does not get the tools that change anything.
 
@@ -189,6 +230,14 @@ Running a flow needs an active project API key in Studio. Lamatic uses it on the
 
 ```
 list my Lamatic projects
+```
+
+```
+how do I run a flow on a schedule?
+```
+
+```
+find a starter kit for a customer support agent
 ```
 
 ```

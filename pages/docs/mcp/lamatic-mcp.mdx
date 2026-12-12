@@ -125,7 +125,7 @@ Ask your assistant to run `auth_status` at any time to see which organization, r
 
 ## Tools
 
-Lamatic MCP has 24 tools. Related operations share one tool and take an `action` (for example `flows` with `action: "list"` or `"get"`), which keeps the list short enough for assistants to choose well. Tools that only read are always separate from tools that change things, so your client can confirm changes without asking about every read.
+Lamatic MCP has 25 tools. Related operations share one tool and take an `action` (for example `flows` with `action: "list"` or `"get"`), which keeps the list short enough for assistants to choose well. Tools that only read are always separate from tools that change things, so your client can confirm changes without asking about every read.
 
 Every project tool takes a `projectId`. Your assistant gets it from `projects`, so you can refer to projects by name.
 
@@ -149,8 +149,9 @@ Every project tool takes a `projectId`. Your assistant gets it from `projects`, 
 
 | Tool | Actions | Description |
 | ---- | ------- | ----------- |
-| `flows` | `list`, `get` | List active flows with their input schemas, or load one flow's full graph |
+| `flows` | `list`, `get`, `search` | List active flows with their input schemas, load one flow's full graph, or find text (or calls to another flow) inside node values |
 | `create_flow` | | Create a flow from a node and edge graph |
+| `edit_flow` | `patch_node`, `rename` | Change fields on one node without sending the whole flow, or rename a flow. Takes effect after the next deployment |
 | `update_flow` | | Replace a flow's nodes and edges and/or its status (a full replace, not a merge) |
 | `run_flow` | `test`, `execute` | Run a flow's saved version without deploying, or its deployed version |
 | `generate_flow_skills` | | Generate one Claude Skill per flow (what it does, when to use it, how to call it) |
@@ -184,8 +185,15 @@ Every project tool takes a `projectId`. Your assistant gets it from `projects`, 
 | `vector_store_write` | `create_collection`, `update_record`, `delete_collection` | Create or delete a collection, or update a record |
 
 <Callout type="info">
-  Before version 4.0 these tools had a `graph_` prefix and there were 43 of them (for example `graph_list_flows`, now `flows` with `action: "list"`). If you wrote prompts or allowlists against the old names, update them.
+  Before version 4.0 these tools had a `graph_` prefix and there were 43 of them (for example `graph_list_flows`, now `flows` with `action: "list"`). If you wrote prompts or allowlists against the old names, update them. A call to an old name is answered with the name to use instead.
 </Callout>
+
+### Limits
+
+- A flow run is stopped after 60 minutes.
+- `logs` with `action: "list"` returns up to 100 runs per page. A date range can span at most 7 days on Starter and 30 days on Pro and trial projects.
+- Logs are kept for 30 days on Starter, 60 days on Pro and 365 days on Enterprise. To open an older run, pass `startDate` and `endDate` around it to `trace` and to `trace_children`.
+- The S3 node's **List Files in Folder** returns up to 10,000 files per run. When there are more, the result has `truncated: true` and `nextStartAfter`; put that value in **Start After** to read the next batch.
 
 The tools you see depend on the permissions you approved. A read-only connection, for example, does not get the tools that change anything.
 

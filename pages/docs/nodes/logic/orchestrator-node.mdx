@@ -72,14 +72,15 @@ Each key under `flows` names one flow. Keys start with a letter and use only let
 
 | **Field** | **Description** |
 | --- | --- |
+| `name` | A readable name for this flow, shown in the run view and in error messages. Defaults to the key. |
 | `dependsOn` | Keys of the flows that must finish first. Use `[]` for none. |
 | `flowId` | A deployed flow in the same project. Use this or `config`. |
-| `config` | An inline flow graph, `{ "nodes": [...], "edges": [...] }`. Use this or `flowId`. |
+| `config` | An inline flow graph, `{ "nodes": [...], "edges": [...] }`. Use this or `flowId`. See [Inline configs](#inline-configs). |
 | `inputs` | The payload for this flow. Templates can read `{{orchestrator.input.<field>}}`, `{{<key>.output.<path>}}`, `{{<key>.status}}` and `{{<key>.error}}`. |
 | `runWhen` | `all_success` (default), `any_success` or `all_done`. Decides what happens when a dependency did not succeed. |
 | `condition` | A condition in the same JSON format as the Condition node. When it is false, the flow is skipped. |
 | `timeoutMs` | Limit for this flow, up to 3,600,000 ms. |
-| `logMetadata` | Tags added to this flow's log rows. |
+| `logMetadata` | Tags added to this flow's log rows. `logMetadata.group` also groups flows in the run view. |
 
 A flow without `inputs` receives `{ input, <dependencyKey>: { output } }`. A dependency that did not succeed gives `{ output: null }`.
 
@@ -125,7 +126,9 @@ Two checks run in parallel. A third runs only after both succeed.
 | `runId` | Id of this run. |
 | `durationMs` | Time the whole run took, in ms. |
 | `counts` | `total`, `success`, `failed`, `skipped`, `timedOut`. |
-| `flows` | Result of each flow, by key: `status`, `sourceType`, `output`, `error` (`message`, `failedNode`), `conditionResult`, `skipReason`, `startedAt`, `endedAt`, `durationMs`, `attempts`. |
+| `flows` | Result of each flow, by key: `status`, `sourceType`, `output`, `error`, `conditionResult`, `skipReason`, `startedAt`, `endedAt`, `durationMs`, `attempts`. |
+
+`error` has `message` (a string) and `failedNode` (a string: the id of the node that failed, such as `codeNode_3`). This is simpler than the `failedNode` object in [Flow logs](/docs/logs/error-reference).
 
 `skipReason` is one of `condition_false`, `dependency_failed`, `dependency_skipped`, `no_dependency_succeeded` or `run_aborted`.
 
@@ -146,10 +149,19 @@ Two checks run in parallel. A third runs only after both succeed.
 
 ---
 
+## Inline configs
+
+A flow given as `config` runs inside the Orchestrator's own run instead of as a deployed flow. A few things work differently:
+
+- **No Batch or Loop nodes.** Inline graphs can't contain Batch or Loop nodes, the same as flows run by the Execute Flow node. Put that work in a deployed flow and reference it with `flowId`.
+- **Code node size.** Each Code node in an inline graph is sent to the code runner, which limits how long one Code node's code can be. Deployed flows (`flowId`) don't have this limit, because their code is built when they deploy. If a Code node is too long, split it into two.
+- **Trigger fields.** The inline graph's trigger fields are checked. Pass them in `inputs`, for example `{ "json": "{{orchestrator.input.json}}" }` for a trigger with a `json` field.
+- **Up to 100 nodes** in each inline graph.
+
 ## Viewing runs
 
-- **Test run:** the node's result shows every flow in a table, tree or text view, with a dependency graph and each flow's details.
-- **Logs:** the run's child flows appear under the Orchestrator's log row, with their status.
+- **Test run:** the node's result shows every flow in a table, tree or text view, with a dependency graph and each flow's details. Flows with the same `logMetadata.group` are drawn together.
+- **Logs:** the run's child flows appear under the Orchestrator's log row, with their status. Logs draws the dependency graph from the flow config saved in the logs. A very large config, such as many inline graphs, is too big to save whole, so the run is listed without its graph. A test run of the same config shows the graph.
 
 ## Limits
 
@@ -157,6 +169,8 @@ Two checks run in parallel. A third runs only after both succeed.
 - Concurrency 1 to 25.
 - Run timeout up to 1 hour. Studio test runs stop at about 13 minutes.
 - `inputs` and `condition` can be nested up to 100 levels.
+- Up to 100 nodes in each inline `config`, with no Batch or Loop nodes (see [Inline configs](#inline-configs)).
+- Each flow counts toward the project's Execute Flow calls per request: 100 on non-enterprise plans. An orchestration of 100 flows needs an enterprise project.
 
 ## Related
 

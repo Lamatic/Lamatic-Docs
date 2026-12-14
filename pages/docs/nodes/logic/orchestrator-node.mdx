@@ -128,7 +128,7 @@ Two checks run in parallel. A third runs only after both succeed.
 | `counts` | `total`, `success`, `failed`, `skipped`, `timedOut`. |
 | `flows` | Result of each flow, by key: `status`, `sourceType`, `output`, `error`, `conditionResult`, `skipReason`, `startedAt`, `endedAt`, `durationMs`, `attempts`. |
 
-`error` has `message` (a string) and `failedNode` (a string: the id of the node that failed, such as `codeNode_3`). This is simpler than the `failedNode` object in [Flow logs](/docs/logs/error-reference).
+`error` has `message` (a string) and `failedNode` (a string: the id of the node that failed, such as `codeNode_3`). This is simpler than the `failedNode` object in [Flow logs](/docs/error-reference#reading-an-error-in-the-logs).
 
 `skipReason` is one of `condition_false`, `dependency_failed`, `dependency_skipped`, `no_dependency_succeeded` or `run_aborted`.
 

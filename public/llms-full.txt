@@ -15798,7 +15798,7 @@ The Go SDK provides the following features:
 
 ## Resources
 
-- **GitHub Repository**: [github.com/Lamatic/lamatic-sdk/go](https://github.com/Lamatic/lamatic-sdk/tree/main/go)
+- **GitHub Repository**: [github.com/Lamatic/lamatic-sdk/tree/main/go](https://github.com/Lamatic/lamatic-sdk/tree/main/go)
 - **Documentation**: Check the repository README for the latest updates
 - **Examples**: See the `examples/` directory in the repository for more usage examples
 
@@ -17095,7 +17095,7 @@ lamatic = Lamatic(
 ## Resources
 
 - **PyPI package**: [pypi.org/project/lamatic](https://pypi.org/project/lamatic/)
-- **GitHub repository**: [github.com/Lamatic/lamatic-sdk/python](https://github.com/Lamatic/lamatic-sdk/tree/main/python)
+- **GitHub repository**: [github.com/Lamatic/lamatic-sdk/tree/main/python](https://github.com/Lamatic/lamatic-sdk/tree/main/python)
 - **Examples**: see `examples/basic_usage.py` in the repository
 
 ## Support

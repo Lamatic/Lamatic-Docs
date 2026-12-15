@@ -1,21 +1,21 @@
 ---
 title: SDK & Integration Guide
-description: A powerful tool in Lamatic for modern AI systems that enables seamless interaction with external functions and APIs in a structured manner.
+description: Install the Lamatic SDK for TypeScript, Python, or Go to run flows, stream tokens, and poll for results.
 ---
 
 # Lamatic SDK
 
-Once your Flows are built and deployed, the SDK is the easiest way to call them from TypeScript, Node.js, or browser-based apps.
-
-The [Lamatic SDK](https://github.com/Lamatic/lamatic-sdk) provides a simple way to interact with the Lamatic AI platform, allowing you to execute Flows and integrate AI capabilities into your applications.
+Use the [Lamatic SDKs](https://github.com/Lamatic/lamatic-sdk) to run deployed flows, stream tokens, and wait for asynchronous results.
 
 ## Installation
 
-Install the Lamatic SDK using npm:
+| Language | Install | Package |
+| --- | --- | --- |
+| TypeScript / JavaScript | `npm install lamatic` | [npm](https://www.npmjs.com/package/lamatic) |
+| [Python](/docs/sdk/python) | `python -m pip install lamatic` | [PyPI](https://pypi.org/project/lamatic/) |
+| [Go](/docs/sdk/go) | `go get github.com/Lamatic/lamatic-sdk/go/pkg/lamatic@latest` | [pkg.go.dev](https://pkg.go.dev/github.com/Lamatic/lamatic-sdk/go/pkg/lamatic) |
 
-```bash
-npm install lamatic
-```
+The examples below use TypeScript. If you're upgrading from an earlier SDK that called `executeAgent`, deploy your workflow as a flow and call `executeFlow` with its flow ID.
 
 ## Getting Started
 
@@ -467,7 +467,13 @@ The SDK is written in TypeScript and provides type definitions for all its funct
 
 ### Workflow Execution Example
 ```typescript
-import { Lamatic, LamaticResponse, LamaticConfig } from "lamatic";
+import { Lamatic } from "lamatic";
+
+const lamatic = new Lamatic({
+  apiKey: process.env.LAMATIC_API_KEY,
+  projectId: process.env.LAMATIC_PROJECT_ID,
+  endpoint: process.env.LAMATIC_ENDPOINT,
+});
 
 // Custom payload type
 interface TextGenerationPayload {
@@ -588,4 +594,4 @@ For detailed information, installation instructions, code examples, and API refe
 
 ## Support
 
-For help and support, visit our [documentation](https://docs.lamatic.ai) or contact [support@lamatic.ai](mailto:support@lamatic.ai).
+For help and support, visit our [documentation](https://lamatic.ai/docs) or contact [support@lamatic.ai](mailto:support@lamatic.ai).

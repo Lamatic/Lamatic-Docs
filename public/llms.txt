@@ -169,7 +169,7 @@
 ## Sdk
 
 - [Go](https://lamatic.ai/docs/sdk/go.md): Integrate the Lamatic SDK with Go applications to execute flows, stream their output and wait for async results.
-- [SDK & Integration Guide](https://lamatic.ai/docs/sdk.md): A powerful tool in Lamatic for modern AI systems that enables seamless interaction with external functions and APIs in a structured manner.
+- [SDK & Integration Guide](https://lamatic.ai/docs/sdk.md): Install the Lamatic SDK for TypeScript, Python, or Go to run flows, stream tokens, and poll for results.
 - [Integration Guide](https://lamatic.ai/docs/sdk/integration-guide.md): A comprehensive guide for integrating Lamatic.ai into your application using GraphQL API endpoints.
 - [Next.js](https://lamatic.ai/docs/sdk/next.md): Integrate the Lamatic SDK with Next.js applications to execute flows.
 - [Python](https://lamatic.ai/docs/sdk/python.md): Integrate the Lamatic SDK with Python applications to execute flows, synchronously or asynchronously.

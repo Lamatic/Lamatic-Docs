@@ -15361,7 +15361,7 @@ Source: https://lamatic.ai/docs/sdk/go.md
 This guide demonstrates how to integrate the Lamatic Go SDK with your Go applications to execute flows.
 
 <Callout type="info">
-  The [Lamatic Go SDK](https://github.com/Lamatic/lamatic-sdk/tree/main/go) is at **v0.3.0**. It has the same features as the [JavaScript SDK](/docs/sdk) and [Python SDK](/docs/sdk/python).
+  The [Lamatic Go SDK](https://github.com/Lamatic/lamatic-sdk/tree/main/go) requires Go 1.25.4 or later. It has the same features as the [JavaScript SDK](/docs/sdk) and [Python SDK](/docs/sdk/python).
 </Callout>
 
 ## Installation
@@ -15799,7 +15799,7 @@ The Go SDK provides the following features:
 ## Resources
 
 - **GitHub Repository**: [github.com/Lamatic/lamatic-sdk/tree/main/go](https://github.com/Lamatic/lamatic-sdk/tree/main/go)
-- **Documentation**: Check the repository README for the latest updates
+- **Package reference**: [pkg.go.dev](https://pkg.go.dev/github.com/Lamatic/lamatic-sdk/go/pkg/lamatic)
 - **Examples**: See the `examples/` directory in the repository for more usage examples
 
 ## Support
@@ -15817,17 +15817,17 @@ Source: https://lamatic.ai/docs/sdk.md
 
 # Lamatic SDK
 
-Once your Flows are built and deployed, the SDK is the easiest way to call them from TypeScript, Node.js, or browser-based apps.
-
-The [Lamatic SDK](https://github.com/Lamatic/lamatic-sdk) provides a simple way to interact with the Lamatic AI platform, allowing you to execute Flows and integrate AI capabilities into your applications.
+Use the [Lamatic SDKs](https://github.com/Lamatic/lamatic-sdk) to run deployed flows, stream tokens, and wait for asynchronous results.
 
 ## Installation
 
-Install the Lamatic SDK using npm:
+| Language | Install | Package |
+| --- | --- | --- |
+| TypeScript / JavaScript | `npm install lamatic` | [npm](https://www.npmjs.com/package/lamatic) |
+| [Python](/docs/sdk/python) | `python -m pip install lamatic` | [PyPI](https://pypi.org/project/lamatic/) |
+| [Go](/docs/sdk/go) | `go get github.com/Lamatic/lamatic-sdk/go/pkg/lamatic@latest` | [pkg.go.dev](https://pkg.go.dev/github.com/Lamatic/lamatic-sdk/go/pkg/lamatic) |
 
-```bash
-npm install lamatic
-```
+The examples below use TypeScript. If you're upgrading from an earlier SDK that called `executeAgent`, deploy your workflow as a flow and call `executeFlow` with its flow ID.
 
 ## Getting Started
 
@@ -16270,6 +16270,12 @@ The SDK is written in TypeScript and provides type definitions for all its funct
 ### Workflow Execution Example
 ```typescript
 
+const lamatic = new Lamatic({
+  apiKey: process.env.LAMATIC_API_KEY,
+  projectId: process.env.LAMATIC_PROJECT_ID,
+  endpoint: process.env.LAMATIC_ENDPOINT,
+});
+
 // Custom payload type
 interface TextGenerationPayload {
   prompt: string;
@@ -16389,7 +16395,7 @@ For detailed information, installation instructions, code examples, and API refe
 
 ## Support
 
-For help and support, visit our [documentation](https://docs.lamatic.ai) or contact [support@lamatic.ai](mailto:support@lamatic.ai).
+For help and support, visit our [documentation](https://lamatic.ai/docs) or contact [support@lamatic.ai](mailto:support@lamatic.ai).
 
 
 ---
@@ -16715,7 +16721,7 @@ npm install lamatic
 
 ## Environment Configuration
 
-Create a `.env.local` file in your project root with your Lamatic credentials:
+Set these values in `.env.local` at the root of your Next.js app. Keep the API key on the server.
 
 ```
 LAMATIC_PROJECT_ENDPOINT=your-project-endpoint
@@ -16724,49 +16730,42 @@ LAMATIC_PROJECT_ID=your-project-id
 LAMATIC_PROJECT_API_KEY=your-project-api-key
 ```
 
-## Basic Integration
+## Run a flow
 
-### Create a Lamatic Client
+Place both files in the same App Router directory. The form calls a Server Action that runs the flow and logs the response on the server.
 
-Create a utility file to initialize the Lamatic client:
+### `utils.ts`
 
-```tsx
-// utils.ts
+```ts
 
 export const lamaticClient = new Lamatic({
-    projectId: process.env.LAMATIC_PROJECT_ID,
-    apiKey: process.env.LAMATIC_PROJECT_API_KEY,
-    endpoint: process.env.LAMATIC_PROJECT_ENDPOINT,
-  })
+  endpoint: process.env.LAMATIC_PROJECT_ENDPOINT,
+  projectId: process.env.LAMATIC_PROJECT_ID,
+  apiKey: process.env.LAMATIC_PROJECT_API_KEY,
+})
 ```
 
-### Using the Client in a Next.js Component
-Now, you can use the Lamatic client in your Next.js components to execute flows or agents.
+### `page.tsx`
 
-<Tabs items={['Flow']}>
-<Tab>
 ```tsx
-// app.tsx
 
-export default async function Page() {
-  const executeFlow = async () => {
-    const response = await lamaticClient.executeFlow(process.env.LAMATIC_FLOW_ID, {
-      prompt: 'hello',
-    })
+export default function Page() {
+  async function executeFlow() {
+    'use server'
+
+    const flowId = process.env.LAMATIC_FLOW_ID
+    if (!flowId) throw new Error('Set LAMATIC_FLOW_ID')
+    const response = await lamaticClient.executeFlow(flowId, { prompt: 'hello' })
     console.log(response)
   }
 
   return (
-    <div>
-      <button onClick={executeFlow}>Execute Flow</button>
-    </div>
+    <form action={executeFlow}>
+      <button type="submit">Execute Flow</button>
+    </form>
   )
 }
 ```
-</Tab>
-</Tabs>
-
-When the button is clicked, the component will execute the flow and log the response to the console.
 
 
 ---
@@ -16788,7 +16787,15 @@ This guide demonstrates how to integrate the Lamatic Python SDK into your Python
 Requires **Python 3.10+**. Install with pip:
 
 ```bash
-pip install lamatic
+python -m pip install --upgrade lamatic
+```
+
+To install from source, clone the shared SDK repository and install from its Python directory.
+
+```bash
+git clone https://github.com/Lamatic/lamatic-sdk.git
+cd lamatic-sdk/python
+python -m pip install -e .
 ```
 
 ## Getting Started
@@ -17096,7 +17103,7 @@ lamatic = Lamatic(
 
 - **PyPI package**: [pypi.org/project/lamatic](https://pypi.org/project/lamatic/)
 - **GitHub repository**: [github.com/Lamatic/lamatic-sdk/tree/main/python](https://github.com/Lamatic/lamatic-sdk/tree/main/python)
-- **Examples**: see `examples/basic_usage.py` in the repository
+- **Examples**: [Run a flow with Python](https://github.com/Lamatic/lamatic-sdk/blob/main/python/examples/basic_usage.py)
 
 ## Support
 
@@ -17123,61 +17130,42 @@ First, install the Lamatic SDK in your React project:
 npm install lamatic
 ```
 
-## Environment Configuration
+## Authentication
 
-Create a `.env.local` file in your project root with your Lamatic credentials:
+Have your backend issue a short-lived access token for the signed-in user. Pass it to `App` as the `accessToken` prop. Keep your project API key on the server.
 
-```
-LAMATIC_PROJECT_ENDPOINT=your-project-endpoint
-LAMATIC_FLOW_ID=your-flow-id
-LAMATIC_PROJECT_ID=your-project-id
-LAMATIC_PROJECT_API_KEY=your-project-api-key
-```
+## Run a flow
 
-## Basic Integration
+Replace the endpoint, project ID, and flow ID with the values for your deployed flow. The button waits for the result and logs it in the browser console.
 
-### Create a Lamatic Client
+### `utils.ts`
 
-Create a utility file to initialize the Lamatic client:
+```ts
 
-```tsx
-// utils.ts
-
-export const lamaticClient = new Lamatic({
-    projectId: process.env.LAMATIC_PROJECT_ID,
-    apiKey: process.env.LAMATIC_PROJECT_API_KEY,
-    endpoint: process.env.LAMATIC_PROJECT_ENDPOINT,
+// Obtain a short-lived access token from your authenticated backend.
+export function createLamaticClient(accessToken: string) {
+  return new Lamatic({
+    endpoint: 'your-project-endpoint',
+    projectId: 'your-project-id',
+    accessToken,
   })
+}
 ```
 
-### Using the Client in a React Component
-Now, you can use the Lamatic client in your React components to execute flows or agents.
+### `App.tsx`
 
-<Tabs items={['Flow']}>
-<Tab>
 ```tsx
-// App.tsx
 
-function Page() {
-const executeFlow = async () => {
-    const response = await lamaticClient.executeFlow(process.env.LAMATIC_FLOW_ID, {
-        prompt: 'hello',
-    })
+export default function App({ accessToken }: { accessToken: string }) {
+  async function executeFlow() {
+    const client = createLamaticClient(accessToken)
+    const response = await client.executeFlowPoll('your-flow-id', { prompt: 'hello' })
     console.log(response)
-}
+  }
 
-return (
-    <div>
-        <button onClick={executeFlow}>Execute Flow</button>
-    </div>
-)
+  return <button onClick={executeFlow}>Execute Flow</button>
 }
-export default Page
 ```
-</Tab>
-</Tabs>
-
-When the button is clicked, the component will execute the flow and log the response to the console.
 
 
 ---

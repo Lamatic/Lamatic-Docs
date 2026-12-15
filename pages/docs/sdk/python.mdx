@@ -18,7 +18,15 @@ This guide demonstrates how to integrate the Lamatic Python SDK into your Python
 Requires **Python 3.10+**. Install with pip:
 
 ```bash
-pip install lamatic
+python -m pip install --upgrade lamatic
+```
+
+To install from source, clone the shared SDK repository and install from its Python directory.
+
+```bash
+git clone https://github.com/Lamatic/lamatic-sdk.git
+cd lamatic-sdk/python
+python -m pip install -e .
 ```
 
 ## Getting Started
@@ -326,7 +334,7 @@ lamatic = Lamatic(
 
 - **PyPI package**: [pypi.org/project/lamatic](https://pypi.org/project/lamatic/)
 - **GitHub repository**: [github.com/Lamatic/lamatic-sdk/tree/main/python](https://github.com/Lamatic/lamatic-sdk/tree/main/python)
-- **Examples**: see `examples/basic_usage.py` in the repository
+- **Examples**: [Run a flow with Python](https://github.com/Lamatic/lamatic-sdk/blob/main/python/examples/basic_usage.py)
 
 ## Support
 

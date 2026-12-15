@@ -19,7 +19,7 @@ We have **3 open source repositories** that you can contribute to:
 
 ### Lamatic SDK
 Helps developers integrate Lamatic.ai's automation and agentic capabilities into their apps with minimal effort:
-- **Easy-to-use APIs** for flows, prompts, and agents
+- **Flow APIs** for execution, streaming, and polling
 - **Built-in authentication** and client management
 - **Ready-to-use utilities** for building scalable AI-driven apps
 
@@ -114,7 +114,7 @@ Here are some ways you can contribute across our **3 repositories** to make Hack
 
 ### Prerequisites
 
-- Node.js 18+ or Python 3.8+
+- Node.js 18+, Python 3.10+, or Go 1.25.4+ for SDK contributions
 - Git
 - Basic understanding of APIs and SDKs
 
@@ -126,8 +126,12 @@ Choose the repository you want to contribute to and follow these steps:
 ```bash
 git clone https://github.com/Lamatic/lamatic-sdk.git
 cd lamatic-sdk
-npm install  # or pip install -r requirements.txt
 git checkout -b feature/your-feature-name
+
+# Run the command for the SDK you are working on from the repository root.
+npm ci --prefix typescript
+python -m pip install -e "./python[dev]"
+go -C go mod download
 ```
 
 #### For Lamatic Docs:

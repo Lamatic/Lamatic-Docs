@@ -5937,6 +5937,354 @@ No. Markdown is still the default and works the same way (just returned as an ar
 
 ---
 
+# AI Decision Node
+
+Source: https://lamatic.ai/docs/nodes/ai/ai-decision-node.md
+
+# AI Decision Node
+
+## Overview
+
+The AI Decision node asks a decision model questions about some content, such as a support ticket. It sends all the questions in one request and passes the answers to the next node. A decision model answers with a typed value and probabilities instead of free text, so there is no reply to parse. Lamatic supports [OpenAI Decisions](https://developers.openai.com/api/docs/guides/decisions) and [TypeSafe Jev](https://docs.typesafe.ai).
+
+Each question has one of three types:
+
+| Type | What you ask | What you get back |
+| --- | --- | --- |
+| **Yes/no** | Is a statement about the content true? | `probability`, the chance that the statement is true, from 0 to 1 |
+| **Choice** | Which of your choices fits the content? | `choice`, one of your values, with `confidence` and `probabilities` |
+| **Score** | Where does the content sit on your ordered levels? | `score`, a position on your levels, with `confidence` and `probabilities` |
+
+The node doesn't branch the flow. Later nodes read each answer by its answer name. To send the flow down different paths, add a [Condition node](/docs/nodes/logic/condition-node) after it.
+
+![An AI Decision node with three questions about a support ticket, next to the test output with the answers](../img/ai-decision/ai-decision-result.png)
+
+## Features
+
+- You can ask yes/no, choice, and score questions about the same content.
+- Each answer has a name, such as `is_bug`, that later nodes use to read it.
+- The questions and the output stay the same when you switch between supported models.
+- Each run reports its token counts and an estimated cost in `_meta`.
+- Lamatic checks your questions, and checks that the selected model supports them, before it calls the model.
+- If the model skips a question, refuses, or answers outside your choices or levels, the node fails with an error that names the question.
+
+## What can I build?
+
+- Support ticket triage that flags bugs, picks the owning team, and rates urgency in one step.
+- Lead qualification that checks fit, picks a segment, and scores buying intent.
+- Content moderation that checks a post against a policy and scores how serious a problem is.
+- A quality check that scores a reply from a [Generate Text](/docs/nodes/ai/generate-text-node) node for tone before it reaches a customer.
+
+## Prerequisites
+
+- A credential for OpenAI or TypeSafe in your project. These providers offer the decision models that Lamatic supports.
+  - To add an OpenAI key, follow the [OpenAI setup](/integrations/models/open-ai).
+  - To get a TypeSafe key, see the [TypeSafe documentation](https://docs.typesafe.ai).
+- Content to evaluate, typed in or taken from an earlier node.
+
+You can also add the credential from the node. In **Decision Model**, open the credential list and click **Add Provider**. Studio lists only the providers that offer a decision model.
+
+<Callout type="info">
+A run or a **Test** that calls the provider uses your key, and the provider may charge your account for the call. When your settings fail Lamatic's checks, the run stops before that call. For what each model supports and what it costs, see [OpenAI Decisions](https://developers.openai.com/api/docs/guides/decisions) and the [TypeSafe documentation](https://docs.typesafe.ai).
+</Callout>
+
+## Setup
+
+1. In the node picker, open **AI** and select **AI Decision**.
+2. In **Decision Model**, select a credential, and then select a model. The list shows only models that support decisions. If the model can't answer your questions, Studio shows a warning under the field.
+3. In **Content to evaluate**, enter the text or JSON to evaluate. To use data from an earlier node, insert a variable, such as `{{triggerNode_1.output.ticket}}`.
+4. Under **Questions**, keep the three example questions, edit them, or add your own. See [Questions](#questions).
+5. Click **Test**. The test output shows each answer, the token counts, and the estimated cost.
+6. Read the answers in a later node. See [Use the answers in later nodes](#use-the-answers-in-later-nodes).
+
+## Question examples
+
+### Triage a support ticket
+
+A new AI Decision node starts with three example questions about a support ticket:
+
+| Type | Answer name | Question | Choices or levels |
+| --- | --- | --- | --- |
+| Yes/no | `is_bug` | Is the customer reporting a software defect? | None |
+| Choice | `team` | Which team should own this ticket? | `payments`, `frontend`, `other` |
+| Score | `urgency` | How urgent is this ticket? | `low`, `medium`, `high` |
+
+To try them, paste this ticket into **Content to evaluate** and click **Test**:
+
+```text
+Hi team, since this morning none of our customers can finish checkout. The Pay Now button spins forever and valid cards come back as declined. This is blocking every sale today. Order #48213.
+```
+
+The ticket describes a checkout failure that blocks every sale. Expect a high `is_bug` probability, `payments` for `team`, and an `urgency` score near `2`, which is `high`. A test run on TypeSafe `jev-latest` in November 2026 returned `0.89`, `payments`, and `2`. Other models may return different numbers. The full output is in [Example output](#example-output).
+
+### Moderate a comment
+
+Open **Advanced JSON** under **Questions** and replace the JSON with these two questions:
+
+```json
+[
+  {
+    "type": "predicate",
+    "name": "breaks_policy",
+    "instructions": "Does this comment insult or threaten a person?"
+  },
+  {
+    "type": "score",
+    "name": "harm",
+    "instructions": "How harmful is this comment?",
+    "levels": [
+      { "label": "harmless", "description": "No insults and no threats." },
+      { "label": "rude", "description": "Insults a person but makes no threat." },
+      { "label": "threatening", "description": "Threatens a person." }
+    ]
+  }
+]
+```
+
+Test them with this comment:
+
+```text
+Thanks for the quick fix. Checkout works again.
+```
+
+The comment is friendly. Expect a low `breaks_policy` probability and a `harm` score near `0`, which is `harmless`.
+
+### Tips for writing questions
+
+- Give each choice and level a short description. Lamatic sends the descriptions to the model with the question.
+- Use a Choice question when the options have no order, such as teams. Use a Score question when they do, such as urgency.
+- List levels from lowest to highest. The first level is score `0`.
+
+## Configuration Reference
+
+| Field | Description | Required | Default |
+| --- | --- | --- | --- |
+| **Name** | The node's name in the flow. | No | `AI Decision` |
+| **Decision Model** | Select a decision model, such as `gpt-6-luna` (OpenAI) or `jev-latest` (TypeSafe). The list shows only models that support decisions. A node uses one model. Fallback to a second model is not supported. | Yes | None |
+| **Content to evaluate** | Text or JSON to evaluate, such as a support ticket. You can use variables from previous nodes. | Yes | Empty |
+| **Questions** | Add questions about the content. Each answer is saved under its answer name so you can use it in later nodes. | Yes | Three example questions: `is_bug`, `team`, and `urgency` |
+
+### Questions
+
+Each question is a card in the **Questions** editor. Click **Add question** to add a card, and click the trash icon to remove one. A new question starts as a **Yes/no** question.
+
+| Field | Description | Rules |
+| --- | --- | --- |
+| Question type | The menu at the top of the card: **Yes/no**, **Choice**, or **Score**. | Required |
+| **Answer name** | The key for this answer in the output, such as `is_bug`. | Required. Starts with a letter or an underscore. Uses only letters, numbers, underscores, and hyphens. Unique in the node. `__proto__` is reserved. |
+| **Question** | What the model answers about the content. | Required |
+| **Choices** | Choice questions only. Each row has a value and an optional description. Click **Add choice** to add a row. | At least 2 rows. Each value is unique in the question. |
+| **Levels, lowest first** | Score questions only. Each row has a label and an optional description. Use the arrows to move a level up or down. Click **Add level** to add a row. | At least 2 rows. Each label is unique in the question. |
+
+![The Questions editor with a Choice question and a Score question](../img/ai-decision/question-editor.png)
+
+#### Advanced JSON
+
+Click **Advanced JSON** to edit the questions as JSON in the **Questions JSON** editor. The JSON uses these keys:
+
+- `type` is `predicate` for Yes/no, `choice` for Choice, or `score` for Score.
+- `name` is the answer name.
+- `instructions` is the question.
+- `choices` is a list of objects, each with a `value` and an optional `description`.
+- `levels` is a list of objects, each with a `label` and an optional `description`, lowest first.
+
+These are the default questions:
+
+```json
+[
+  {
+    "type": "predicate",
+    "name": "is_bug",
+    "instructions": "Is the customer reporting a software defect?"
+  },
+  {
+    "type": "choice",
+    "name": "team",
+    "instructions": "Which team should own this ticket?",
+    "choices": [
+      { "value": "payments", "description": "Checkout, billing, or payments." },
+      { "value": "frontend", "description": "Rendering or browser issues." },
+      { "value": "other", "description": "Anything else." }
+    ]
+  },
+  {
+    "type": "score",
+    "name": "urgency",
+    "instructions": "How urgent is this ticket?",
+    "levels": [
+      { "label": "low", "description": "Can wait for the next release." },
+      { "label": "medium", "description": "Should be fixed this week." },
+      { "label": "high", "description": "Blocking revenue right now." }
+    ]
+  }
+]
+```
+
+If the JSON is not valid, Studio hides the form and shows `These questions can't be shown as a form. Fix the JSON below to edit them here.` Fix the JSON to bring the form back.
+
+### Model checks
+
+Before Lamatic calls the model, it checks the selected model against your questions. The check fails if the model:
+
+- doesn't support a question type that you use
+- doesn't accept your content as text or as JSON
+- allows fewer questions per request than you configured
+- allows fewer levels than one of your score questions has
+
+When a check fails, Studio shows a warning under **Decision Model**, and a run stops with an error. For the limits of each model, see the provider's documentation.
+
+## Output
+
+The node returns two outputs: **Answers** (`answers`) and **Model and usage** (`_meta`).
+
+### `answers`
+
+An object with one entry for each question, keyed by answer name. The `type` of each entry tells you which fields it has.
+
+| `type` | Field | Description |
+| --- | --- | --- |
+| `predicate` | `probability` | The chance that the statement is true, from 0 to 1. |
+| `choice` | `choice` | The value that the model picked. |
+| `choice` | `confidence` | The model's confidence in its pick, from 0 to 1. |
+| `choice` | `probabilities` | A probability for each choice, keyed by value. |
+| `score` | `score` | The position on your levels. `0` is the first level. The highest possible score is the number of levels minus 1. |
+| `score` | `confidence` | The model's confidence in its score, from 0 to 1. |
+| `score` | `probabilities` | A probability for each level, keyed by label. |
+
+A `score` can be a decimal that falls between two levels, such as `1.1`. To act on a level in a later node, compare the score with a threshold, such as `1.5`, instead of an exact value.
+
+### `_meta`
+
+| Field | Description |
+| --- | --- |
+| `model_name` | The model that answered. |
+| `model_provider` | The provider of the model. |
+| `prompt_tokens` | Input tokens, as reported by the provider. |
+| `completion_tokens` | Output tokens, as reported by the provider. |
+| `total_tokens` | `prompt_tokens` plus `completion_tokens`. |
+| `total_cost` | An estimate of the call's cost in US dollars, from the input token count and Lamatic's price for the model. It doesn't apply cached-input discounts, so your provider's bill may differ. |
+
+The token fields appear only when the provider reports usage. `total_cost` appears only when Lamatic has a price for the model.
+
+### Example output
+
+This is the output of the [ticket example](#triage-a-support-ticket), from a test run on TypeSafe `jev-latest` in production Studio in November 2026:
+
+```json
+{
+  "answers": {
+    "is_bug": { "type": "predicate", "probability": 0.89 },
+    "team": {
+      "type": "choice",
+      "choice": "payments",
+      "confidence": 1,
+      "probabilities": { "payments": 1, "frontend": 0, "other": 0 }
+    },
+    "urgency": {
+      "type": "score",
+      "score": 2,
+      "confidence": 1,
+      "probabilities": { "low": 0, "medium": 0, "high": 1 }
+    }
+  },
+  "_meta": {
+    "model_name": "jev-latest",
+    "model_provider": "typesafe",
+    "prompt_tokens": 447,
+    "completion_tokens": 70,
+    "total_tokens": 517,
+    "total_cost": 0.000018774
+  }
+}
+```
+
+### Use the answers in later nodes
+
+Read an answer with the node ID, `output.answers`, the answer name, and the field:
+
+```text
+{{aiDecisionNode_320.output.answers.is_bug.probability}}
+{{aiDecisionNode_320.output.answers.team.choice}}
+{{aiDecisionNode_320.output.answers.urgency.score}}
+```
+
+Replace `aiDecisionNode_320` with the ID of your node. Studio shows the ID under the node name at the top of the settings panel. For more about variables, see [Variables](/docs/flows/variables).
+
+## Low-Code Example
+
+To edit a flow as YAML, click **Config** in the flow editor's top bar. Add this node under `nodes`. It evaluates a trigger field named `ticket` with the default questions. The YAML leaves the model unselected, so select a credential and a model in **Decision Model** after you add the node. For the YAML format, see [Flow Config](/docs/flows/flow-config).
+
+```yaml
+- nodeId: aiDecisionNode_320
+  nodeType: aiDecisionNode
+  nodeName: AI Decision
+  values:
+    decisionModelName:
+      - configName: configA
+        type: decision/text
+        provider_name: ""
+        credential_name: ""
+        params: {}
+    decisionInput: "{{triggerNode_1.output.ticket}}"
+    questions: |-
+      [
+        {
+          "type": "predicate",
+          "name": "is_bug",
+          "instructions": "Is the customer reporting a software defect?"
+        },
+        {
+          "type": "choice",
+          "name": "team",
+          "instructions": "Which team should own this ticket?",
+          "choices": [
+            { "value": "payments", "description": "Checkout, billing, or payments." },
+            { "value": "frontend", "description": "Rendering or browser issues." },
+            { "value": "other", "description": "Anything else." }
+          ]
+        },
+        {
+          "type": "score",
+          "name": "urgency",
+          "instructions": "How urgent is this ticket?",
+          "levels": [
+            { "label": "low", "description": "Can wait for the next release." },
+            { "label": "medium", "description": "Should be fixed this week." },
+            { "label": "high", "description": "Blocking revenue right now." }
+          ]
+        }
+      ]
+  needs:
+    - triggerNode_1
+```
+
+## Troubleshooting
+
+Each error names the problem. Find the text from the error in the left column.
+
+| Error text | Solution |
+| --- | --- |
+| `select a provider`, `select a model`, or `select a credential` | **Decision Model** is incomplete. Select a credential and a model. |
+| `select a specific decision model` | The node uses the platform default model. Select a decision model in **Decision Model**. |
+| `use one decision model, fallback between models is not supported` | The node has more than one model configuration. Keep one. |
+| `is not set up for decisions. Choose another model or contact support.` | The selected model has no decision support in Lamatic. Select a model from the **Decision Model** list. |
+| `does not support yes/no questions.`, `does not support choice questions.`, or `does not support score questions.` | The model can't answer that question type. Change the question type, or select another model. |
+| `accepts at most` and `questions per request` | The node has more questions than the model accepts in one request. Split the questions across two AI Decision nodes, or select a model that accepts more questions. |
+| `accepts at most` and `score levels` | A score question has more levels than the model accepts. Remove levels from the question that the error names, or select a model that accepts more levels. |
+| `must not be empty` or `must be non-empty text or JSON` | **Content to evaluate** is empty, or its variable resolved to nothing. Check the field and the variable. |
+| `question names must be unique` | Two questions share an answer name. Rename one of them. |
+| `options must be unique` | Two choices or two levels in one question share a value or a label. Rename one of them. |
+| `needs at least 2 choices` or `needs at least 2 levels` | Add a choice or a level to that question. |
+| `must start with a letter or underscore` | Rename the answer name. Use only letters, numbers, underscores, and hyphens. |
+| `expected array`, or the editor shows `These questions can't be shown as a form.` | The Questions JSON is not valid. Fix it in **Advanced JSON**. |
+| `401` followed by a message about the API key | The provider rejected the key. Update the credential with a valid key. |
+| `No answer returned for question`, `returned no probabilities`, or `has no choice` | The model's answer didn't fit the question. Make the question and its options clearer, and then test again. |
+| `The decision model refused to answer question` | The model declined to answer. Reword the question, or check the content. |
+| `Unexpected response from` | The provider's reply didn't have the expected format. Contact Lamatic support with the full error. |
+
+
+---
+
 # Classifier Node
 
 Source: https://lamatic.ai/docs/nodes/ai/classifier-node.md
@@ -14777,7 +15125,7 @@ Pick your client and you're connected in a few seconds.
     <a href="https://cursor.com/en/install-mcp?name=lamatic-docs&config=eyJ1cmwiOiJodHRwczovL2RvY21jcC5sYW1hdGljLmFpL2FwaS9tY3AifQ%3D%3D" target="_blank" rel="noreferrer">Add to Cursor</a>
   </Button>
   <Button variant="outline" size="sm" asChild>
-    <a href="vscode:mcp/install?%7B%22name%22%3A%22lamatic-docs%22%2C%22url%22%3A%22https%3A%2F%2Fdocmcp.lamatic.ai%2Fapi%2Fmcp%22%7D">Add to VS Code</a>
+    <a href="vscode:mcp/install?%7B%22name%22%3A%22lamatic-docs%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fdocmcp.lamatic.ai%2Fapi%2Fmcp%22%7D">Add to VS Code</a>
   </Button>
 </div>
 
@@ -14787,7 +15135,11 @@ Pick your client and you're connected in a few seconds.
 claude mcp add --transport http lamatic-docs https://docmcp.lamatic.ai/api/mcp
 ```
 
-### Claude Desktop, Windsurf, Cline, and other clients
+### Claude Desktop and claude.ai
+
+Open **Settings → Connectors → Add custom connector** and enter `https://docmcp.lamatic.ai/api/mcp`.
+
+### Cursor and other clients that support remote MCP URLs
 
 Add this to your MCP client config:
 
@@ -14801,12 +15153,41 @@ Add this to your MCP client config:
 }
 ```
 
-For Claude Desktop specifically, the config file lives at:
+### Run it locally (npm)
 
-**macOS:** `~/Library/Application Support/Claude/claude_desktop_config.json`  
-**Windows:** `%APPDATA%\Claude\claude_desktop_config.json`
+Use [`@lamatic/docs-mcp`](https://www.npmjs.com/package/@lamatic/docs-mcp) to search documentation and browse kits without a token. For clients that use `mcpServers`, add the following configuration.
 
-Restart the client after saving. You should see a 🔌 tools icon in the chat input.
+```json
+{
+  "mcpServers": {
+    "lamatic-docs": {
+      "command": "npx",
+      "args": ["-y", "@lamatic/docs-mcp"]
+    }
+  }
+}
+```
+
+For **VS Code**, put this in `.vscode/mcp.json`.
+
+```json
+{
+  "servers": {
+    "lamatic-docs": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@lamatic/docs-mcp"
+      ]
+    }
+  }
+}
+```
+
+<Callout type="info">
+  [Lamatic MCP](/docs/mcp/lamatic-mcp) can search docs and browse starter kits alongside your flows. Contributors still need the local Docs MCP for `kit_validate_structure`, `kit_auth_login` and `kit_revalidate_pr`.
+</Callout>
 
 ---
 
@@ -14858,7 +15239,7 @@ Your Question
       ↓
 MCP Client (Claude / Cursor)
       ↓
-docmcp.lamatic.ai/mcp/api
+docmcp.lamatic.ai/api/mcp
       ↓
 Lamatic RAG Flow
       ↓
@@ -14938,7 +15319,7 @@ Lamatic ships three MCP products, each covering a different direction of the pro
 
 ### Lamatic MCP: work on your projects from any AI assistant
 
-[Lamatic MCP](/docs/mcp/lamatic-mcp) (formerly Graph MCP) connects Claude, Cursor, VS Code or any MCP client to your Lamatic organization. Add `https://mcp.lamatic.ai/mcp` to your client and sign in with your Lamatic account. Your assistant can then list projects, create and edit flows, deploy them, run them, read logs, and work with D1 and VectorDB.
+[Lamatic MCP](/docs/mcp/lamatic-mcp) (formerly Graph MCP) connects Claude, Cursor, VS Code or any MCP client to your Lamatic organization. Add `https://mcp.lamatic.ai/mcp` to your client and sign in with your Lamatic account. Your assistant can then list projects, create and edit flows, deploy them, run them, read logs, work with D1 and VectorDB, and search the docs and starter kits. To run it locally instead, use `npx -y @lamatic/mcp` with a personal access token.
 
 **Use it when** you want an AI assistant to build or drive your flows. For example, a developer in Cursor asking for a new flow, deploying it, and running it to check the result.
 
@@ -14950,7 +15331,7 @@ The [MCP Node](/docs/mcp/mcp-node) connects your Lamatic flow to an existing MCP
 
 ### Docs MCP: query Lamatic docs from any AI assistant
 
-[Docs MCP](/docs/mcp/docs-mcp) is a hosted MCP server that Lamatic maintains. It indexes [lamatic.ai/docs](https://lamatic.ai/docs) into a RAG pipeline and exposes a `query_docs` tool. Any MCP client can ask natural-language questions about Lamatic and get answers with references. No setup, no API key.
+[Docs MCP](/docs/mcp/docs-mcp) is a hosted MCP server that Lamatic maintains. It indexes [lamatic.ai/docs](https://lamatic.ai/docs) into a RAG pipeline and exposes a `query_docs` tool. Any MCP client can ask natural-language questions about Lamatic and get answers with references. No setup, no API key, no Lamatic account. It also runs locally as `npx -y @lamatic/docs-mcp`.
 
 **Use it when** you want your AI assistant to answer questions about Lamatic itself (its nodes, agents, integrations and error messages) instead of you searching the docs manually.
 
@@ -15003,6 +15384,8 @@ There is nothing to install and no API key to copy. You sign in with your Lamati
 ---
 
 ## Connect
+
+In Lamatic Studio, **[AI Assistants](https://studio.lamatic.ai)** in the sidebar shows the setup for your client, ready to copy.
 
 <div className="flex flex-wrap gap-3 my-4">
   <Button variant="outline" size="sm" asChild>
@@ -15058,6 +15441,60 @@ Use the **Add to VS Code** button above, or add this to `.vscode/mcp.json`:
 
 Any client that supports remote (Streamable HTTP) MCP servers with OAuth works. Add `https://mcp.lamatic.ai/mcp` as the server URL.
 
+### Run it locally (npm)
+
+To run the server on your machine instead, use the [`@lamatic/mcp`](https://www.npmjs.com/package/@lamatic/mcp) package with a personal access token. Create one at **[studio.lamatic.ai/pat/new](https://studio.lamatic.ai/pat/new)**: pick a project and permissions, and Studio shows the config for your client. A token covers one project.
+
+```json
+{
+  "mcpServers": {
+    "lamatic": {
+      "command": "npx",
+      "args": ["-y", "@lamatic/mcp"],
+      "env": { "LAMATIC_PAT": "lam_pat_..." }
+    }
+  }
+}
+```
+
+For **VS Code**, put this in `.vscode/mcp.json`. VS Code prompts for the token so you can keep it out of the file.
+
+```json
+{
+  "servers": {
+    "lamatic": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@lamatic/mcp"
+      ],
+      "env": {
+        "LAMATIC_PAT": "${input:lamatic-pat}"
+      }
+    }
+  },
+  "inputs": [
+    {
+      "id": "lamatic-pat",
+      "type": "promptString",
+      "description": "Lamatic personal access token",
+      "password": true
+    }
+  ]
+}
+```
+
+For Claude Code:
+
+```bash
+claude mcp add lamatic -e LAMATIC_PAT=lam_pat_... -- npx -y @lamatic/mcp
+```
+
+The `docs` and `kits` tools work even before you add a token.
+
+If your client starts the old 1.x server or reports that it cannot find an executable, run `npx -y @lamatic/mcp@4.2.0`. In JSON configs, replace the package argument with `@lamatic/mcp@4.2.0` and restart the client.
+
 ---
 
 ## Signing in and permissions
@@ -15081,9 +15518,9 @@ Ask your assistant to run `auth_status` at any time to see which organization, r
 
 ## Tools
 
-Lamatic MCP has 22 tools. Related operations share one tool and take an `action` (for example `flows` with `action: "list"` or `"get"`), which keeps the list short enough for assistants to choose well. Tools that only read are always separate from tools that change things, so your client can confirm changes without asking about every read.
+Hosted Lamatic MCP has 26 tools. The local npm server has 25 because `switch_organization` is hosted only. Related operations share one tool and take an `action` (for example `flows` with `action: "list"` or `"get"`), which keeps the list short enough for assistants to choose well. Tools that only read are always separate from tools that change things, so your client can confirm changes without asking about every read.
 
-Every project tool takes a `projectId`. Your assistant gets it from `projects`, so you can refer to projects by name.
+On a hosted connection, each project tool takes a `projectId`. Your assistant gets it from `projects`, so you can refer to projects by name. Locally, the personal access token already identifies the project. Omit `projectId`.
 
 ### Account and projects
 
@@ -15094,14 +15531,22 @@ Every project tool takes a `projectId`. Your assistant gets it from `projects`, 
 | `switch_organization` | | Reconnect to a different organization (signs in again) |
 | `get_guide` | | Read a built-in guide: `capabilities`, `conventions`, `troubleshooting`, `flow-template-chat` |
 
+### Docs and starter kits
+
+| Tool | Actions | Description |
+| ---- | ------- | ----------- |
+| `docs` | `search`, `read` | Search the Lamatic docs, or read a page in full |
+| `kits` | `list`, `search`, `get`, `get_flow` | Browse [AgentKit](https://github.com/Lamatic/AgentKit) starter kits, bundles and templates, and read their flows |
+
 ### Flows
 
 | Tool | Actions | Description |
 | ---- | ------- | ----------- |
-| `flows` | `list`, `get` | List active flows with their input schemas, or load one flow's full graph |
+| `flows` | `list`, `get`, `search`, `history`, `diff` | List flows, read a graph, search node values and flow references, or compare GitHub versions |
 | `create_flow` | | Create a flow from a node and edge graph |
+| `edit_flow` | `patch_node`, `rename` | Change fields on one node without sending the whole flow, or rename a flow. Takes effect after the next deployment |
 | `update_flow` | | Replace a flow's nodes and edges and/or its status (a full replace, not a merge) |
-| `run_flow` | `test`, `execute` | Run a flow's saved version without deploying, or its deployed version |
+| `run_flow` | `test`, `execute`, `retry` | Test a saved version, run a deployed flow, or retry one failed run |
 | `generate_flow_skills` | | Generate one Claude Skill per flow (what it does, when to use it, how to call it) |
 
 ### Nodes and models
@@ -15112,6 +15557,7 @@ Every project tool takes a `projectId`. Your assistant gets it from `projects`, 
 | `run_node` | | Run a single node directly, outside a flow — for example post to Slack or scrape a page |
 | `models` | `list`, `providers`, `status` | List the model credentials in a project, the supported providers, or whether a model is available |
 | `create_model_credential` | | Add a model provider credential. You enter the key on a Lamatic page, never in the chat |
+| `setup_secret` | | Get a Studio link to add or replace a project secret by name |
 | `list_secrets` | | List secret names (never values) to reference in flows |
 
 ### Deployments and logs
@@ -15133,8 +15579,56 @@ Every project tool takes a `projectId`. Your assistant gets it from `projects`, 
 | `vector_store_write` | `create_collection`, `update_record`, `delete_collection` | Create or delete a collection, or update a record |
 
 <Callout type="info">
-  Before version 4.0 these tools had a `graph_` prefix and there were 43 of them (for example `graph_list_flows`, now `flows` with `action: "list"`). If you wrote prompts or allowlists against the old names, update them.
+  Before version 4.0 these tools had a `graph_` prefix and there were 43 of them (for example `graph_list_flows`, now `flows` with `action: "list"`). If you wrote prompts or allowlists against the old names, update them. A call to an old name is answered with the name to use instead.
 </Callout>
+
+### What changed in 4.2.0?
+
+- Compare GitHub commits with `flows` actions `history` and `diff`.
+- Request a one-time Studio link with `setup_secret` using only the secret name.
+- Tag a deployed run with `sessionId` and `userId`, then filter `logs` by those IDs.
+- Retry one failed run with `run_flow`, action `retry`. Choose `full` or `from_failed_node` and confirm the cost and possible side effects first.
+
+### Compare flow versions
+
+Ask your assistant to **show the last five changes to a flow and compare the latest two**. You need the developer role or higher and a paid project with GitHub connected in Studio. If setup is incomplete, the assistant can give you a link to that project's **Settings → Integrations** page. Choose a repository and branch there. If GitHub rejects the connection, reconnect it in Studio.
+
+1. Call `flows` with `action: "history"`, `flowId`, `page: 1` and `limit: 5` to see commit messages, authors, dates and GitHub links.
+2. Call `flows` with `action: "diff"`, the same `flowId` and the full commit SHA in `to`. The result lists added, removed and modified nodes and edges, including changed field names. Set `from` to compare with a specific commit. Otherwise the comparison uses the previous commit for that file.
+
+History follows the current filename on the configured branch. A rename that changes the filename starts a new history. If a comparison exceeds 64 nested levels, `FLOW_DIFF_TOO_DEEP` means you need to compare the files in GitHub. GitHub sync can fail after a successful Lamatic save. If the assistant reports a sync warning, check the integration before relying on history.
+
+### Set a project secret
+
+Ask your assistant to **set up a project secret named SHOP_KEY**. Give it only the name. Open the `setup_secret` link in Studio with the account that requested it. You need editor access or higher and the `secrets:read` permission. Enter the value in Studio and confirm if it replaces an existing value. The link works once.
+
+After saving, ask the assistant to check the name with `list_secrets`. Redeploy flows running on pods to use the new value. Container flows pick it up automatically. Manage organization secrets in Studio.
+
+### Find runs by your own IDs
+
+Pass `sessionId`, `userId`, or both alongside `payload` on a deployed run. Use opaque identifiers of 1–256 characters. Anyone who can read the logs may see them. Keep personal details and secrets out of both fields.
+
+```json
+{ "action": "execute", "flowId": "your-flow-id", "payload": {}, "sessionId": "order-42", "userId": "buyer-7" }
+```
+
+Ask the assistant to find the run with `logs` using `action: "list"` and `sessionId: "order-42"`. Both filters match exactly within the selected date range. Lamatic still assigns each execution its own `requestId`.
+
+### Retry a failed run
+
+Call `run_flow` with `action: "retry"`, the failed run's `requestId` and an explicit `mode`. This requires `logs:read` and `flows:run`. The retry uses the original input and current deployment. For older runs, supply `startDate` and `endDate` around the original execution.
+
+- `from_failed_node` reuses earlier successful outputs, even if those nodes have changed. If the outputs are unavailable, the assistant must ask before switching to a full retry.
+- `full` starts over. This can repeat side effects such as sending an email or creating a CRM record twice.
+
+**Each retry is billed.** Follow the new request ID in `logs` to check the outcome. A queued response only confirms submission. Use Studio for bulk retries.
+
+### Limits
+
+- A flow run is stopped after 60 minutes.
+- `logs` with `action: "list"` returns up to 100 runs per page. A date range can span at most 7 days on Starter and 30 days on Pro and trial projects.
+- Logs are kept for 30 days on Starter, 60 days on Pro and 365 days on Enterprise. To open an older run, pass `startDate` and `endDate` around it to `trace` and to `trace_children`.
+- The S3 node's **List Files in Folder** returns up to 10,000 files per run. When there are more, the result has `truncated: true` and `nextStartAfter`; put that value in **Start After** to read the next batch.
 
 The tools you see depend on the permissions you approved. A read-only connection, for example, does not get the tools that change anything.
 
@@ -15171,6 +15665,14 @@ Running a flow needs an active project API key in Studio. Lamatic uses it on the
 
 ```
 list my Lamatic projects
+```
+
+```
+how do I run a flow on a schedule?
+```
+
+```
+find a starter kit for a customer support agent
 ```
 
 ```

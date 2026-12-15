@@ -130,6 +130,8 @@ claude mcp add lamatic -e LAMATIC_PAT=lam_pat_... -- npx -y @lamatic/mcp
 
 The `docs` and `kits` tools work even before you add a token.
 
+If your client starts the old 1.x server or reports that it cannot find an executable, run `npx -y @lamatic/mcp@4.2.0`. In JSON configs, replace the package argument with `@lamatic/mcp@4.2.0` and restart the client.
+
 ---
 
 ## Signing in and permissions
@@ -153,9 +155,9 @@ Ask your assistant to run `auth_status` at any time to see which organization, r
 
 ## Tools
 
-Lamatic MCP has 26 tools. Related operations share one tool and take an `action` (for example `flows` with `action: "list"` or `"get"`), which keeps the list short enough for assistants to choose well. Tools that only read are always separate from tools that change things, so your client can confirm changes without asking about every read.
+Hosted Lamatic MCP has 26 tools. The local npm server has 25 because `switch_organization` is hosted only. Related operations share one tool and take an `action` (for example `flows` with `action: "list"` or `"get"`), which keeps the list short enough for assistants to choose well. Tools that only read are always separate from tools that change things, so your client can confirm changes without asking about every read.
 
-Every project tool takes a `projectId`. Your assistant gets it from `projects`, so you can refer to projects by name.
+On a hosted connection, each project tool takes a `projectId`. Your assistant gets it from `projects`, so you can refer to projects by name. Locally, the personal access token already identifies the project. Omit `projectId`.
 
 ### Account and projects
 
@@ -217,6 +219,13 @@ Every project tool takes a `projectId`. Your assistant gets it from `projects`, 
   Before version 4.0 these tools had a `graph_` prefix and there were 43 of them (for example `graph_list_flows`, now `flows` with `action: "list"`). If you wrote prompts or allowlists against the old names, update them. A call to an old name is answered with the name to use instead.
 </Callout>
 
+### What changed in 4.2.0?
+
+- Compare GitHub commits with `flows` actions `history` and `diff`.
+- Request a one-time Studio link with `setup_secret` using only the secret name.
+- Tag a deployed run with `sessionId` and `userId`, then filter `logs` by those IDs.
+- Retry one failed run with `run_flow`, action `retry`. Choose `full` or `from_failed_node` and confirm the cost and possible side effects first.
+
 ### Compare flow versions
 
 Ask your assistant to **show the last five changes to a flow and compare the latest two**. You need the developer role or higher and a paid project with GitHub connected in Studio. If setup is incomplete, the assistant can give you a link to that project's **Settings → Integrations** page. Choose a repository and branch there. If GitHub rejects the connection, reconnect it in Studio.
@@ -224,17 +233,17 @@ Ask your assistant to **show the last five changes to a flow and compare the lat
 1. Call `flows` with `action: "history"`, `flowId`, `page: 1` and `limit: 5` to see commit messages, authors, dates and GitHub links.
 2. Call `flows` with `action: "diff"`, the same `flowId` and the full commit SHA in `to`. The result lists added, removed and modified nodes and edges, including changed field names. Set `from` to compare with a specific commit. Otherwise the comparison uses the previous commit for that file.
 
-History follows the current filename on the configured branch. A rename that changes the filename starts a new history. GitHub sync can fail after a successful Lamatic save. If the assistant reports a sync warning, check the integration before relying on history.
+History follows the current filename on the configured branch. A rename that changes the filename starts a new history. If a comparison exceeds 64 nested levels, `FLOW_DIFF_TOO_DEEP` means you need to compare the files in GitHub. GitHub sync can fail after a successful Lamatic save. If the assistant reports a sync warning, check the integration before relying on history.
 
 ### Set a project secret
 
-Ask your assistant to **set up a project secret named SHOP_KEY**. Give it only the name. Open the `setup_secret` link in Studio with the account that requested it. You need editor access or higher. Enter the value in Studio and confirm if it replaces an existing value. The link works once.
+Ask your assistant to **set up a project secret named SHOP_KEY**. Give it only the name. Open the `setup_secret` link in Studio with the account that requested it. You need editor access or higher and the `secrets:read` permission. Enter the value in Studio and confirm if it replaces an existing value. The link works once.
 
 After saving, ask the assistant to check the name with `list_secrets`. Redeploy flows running on pods to use the new value. Container flows pick it up automatically. Manage organization secrets in Studio.
 
 ### Find runs by your own IDs
 
-Pass `sessionId` and optionally `userId` alongside `payload` on a deployed run. Use opaque identifiers of 1–256 characters. Anyone who can read the logs may see them. Keep personal details and secrets out of both fields.
+Pass `sessionId`, `userId`, or both alongside `payload` on a deployed run. Use opaque identifiers of 1–256 characters. Anyone who can read the logs may see them. Keep personal details and secrets out of both fields.
 
 ```json
 { "action": "execute", "flowId": "your-flow-id", "payload": {}, "sessionId": "order-42", "userId": "buyer-7" }

@@ -66,6 +66,7 @@
 ## Nodes
 
 - [Agentic Doc Extraction](https://lamatic.ai/docs/nodes/ai/agentic-doc-extraction.md): Run OCR on a PDF or image and get clean Markdown, structured JSON, and extracted images, with bounding boxes, per-image annotations, and durable storage URLs, from one flow step, powered by a per-run isolated container.
+- [AI Decision Node](https://lamatic.ai/docs/nodes/ai/ai-decision-node.md): Ask a decision model yes/no, choice, and score questions about text or JSON, and pass the answers and their probabilities to the next node.
 - [Classifier Node](https://lamatic.ai/docs/nodes/ai/classifier-node.md): The Classifier Node allows users to categorize and classify data based on predefined criteria or machine learning models.
 - [Doc Extractor Node (Deprecated)](https://lamatic.ai/docs/nodes/ai/doc-extractor.md): Deprecated. The Doc Extractor node uses an LLM to extract structured information from document URLs and return results in markdown, JSON, or plain text. Use Agentic Doc Extraction for new flows.
 - [Generate Image Node](https://lamatic.ai/docs/nodes/ai/generate-image-node.md): The Generate Image Node allows users to create images using AI models based on text prompts and configuration parameters.

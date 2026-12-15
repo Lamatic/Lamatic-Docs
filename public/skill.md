@@ -60,10 +60,19 @@ Never log, print, or commit either key. If a user pastes one in chat, treat it a
 - **Stay scoped to a project** unless the user explicitly asks for org-level work. Most flow operations require only a Project API key.
 - **Quote field names verbatim** from the docs when constructing payloads. Node parameter names use `snake_case` in the low-code config (e.g. `recipient_email`, `is_html`, `add_label_ids`).
 
+## Lamatic MCP 4.2
+
+Read the [MCP tool reference](https://lamatic.ai/docs/mcp/lamatic-mcp.md) for exact arguments. Hosted project tools use `projectId`. A local `LAMATIC_PAT` already identifies the project.
+
+- Compare commits via `flows` with `history` and `diff`. If GitHub needs setup, share the returned Studio link.
+- Use `setup_secret` with the name only. The user enters the value in Studio.
+- Use opaque `sessionId` and `userId` tags on deployed runs and as filters in `logs`.
+- Confirm the billed retry and mode before using `run_flow` with `retry`. A full retry can repeat side effects.
+
 ## What to avoid
 
 - Inventing endpoint paths, header names, or field names. If unsure, query the Docs MCP or read the relevant `.md` page.
-- Running `lamatic project delete` or `dev_delete_project` without explicit user confirmation.
+- Running `lamatic project delete` without explicit user confirmation.
 - Calling org-level endpoints with a Project API key (they will fail with an auth error).
 - Treating output from the Docs MCP as authoritative for *your own* private flows — it indexes public docs only.
 

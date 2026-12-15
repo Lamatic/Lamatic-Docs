@@ -374,7 +374,8 @@ Returns a signed URL for a single file, without downloading its contents into th
 |---|---|---|
 | **Folder Path** | Path to the folder, e.g. `invoices/2024/`. Leave empty for the bucket root. | No |
 | **File Pattern** | Glob pattern to filter results, e.g. `*.pdf`. Leave empty to list everything. | No |
-| **Max Results** | Number of files to return, from 1 to 1000 | No, default 100 |
+| **Max Results** | Number of files to return, from 1 to 10,000 | No, default 100 |
+| **Start After** | List only files after this key. Use `nextStartAfter` from a truncated result to continue. | No |
 | **Signed URL Expiry** | How long each file's returned URL stays valid | No, default 1 hour |
 
 Folder placeholder objects (see **Keep Empty Folder** below) are automatically excluded from results.
@@ -386,9 +387,13 @@ Folder placeholder objects (see **Keep Empty Folder** below) are automatically e
   "files": [
     { "key": "invoices/2024/jan.pdf", "size": 10432, "lastModified": "2025-01-04T10:00:00.000Z", "url": "https://..." }
   ],
-  "count": 1
+  "count": 1,
+  "truncated": false,
+  "nextStartAfter": null
 }
 ```
+
+When more files match than **Max Results**, `truncated` is `true` and `nextStartAfter` holds the key of the last file returned. Put it in **Start After** and run the node again to get the next batch.
 
 ### Upload File
 

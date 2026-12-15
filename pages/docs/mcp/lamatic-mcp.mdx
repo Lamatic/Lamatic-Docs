@@ -153,7 +153,7 @@ Ask your assistant to run `auth_status` at any time to see which organization, r
 
 ## Tools
 
-Lamatic MCP has 25 tools. Related operations share one tool and take an `action` (for example `flows` with `action: "list"` or `"get"`), which keeps the list short enough for assistants to choose well. Tools that only read are always separate from tools that change things, so your client can confirm changes without asking about every read.
+Lamatic MCP has 26 tools. Related operations share one tool and take an `action` (for example `flows` with `action: "list"` or `"get"`), which keeps the list short enough for assistants to choose well. Tools that only read are always separate from tools that change things, so your client can confirm changes without asking about every read.
 
 Every project tool takes a `projectId`. Your assistant gets it from `projects`, so you can refer to projects by name.
 
@@ -177,11 +177,11 @@ Every project tool takes a `projectId`. Your assistant gets it from `projects`, 
 
 | Tool | Actions | Description |
 | ---- | ------- | ----------- |
-| `flows` | `list`, `get`, `search` | List active flows with their input schemas, load one flow's full graph, or find text (or calls to another flow) inside node values |
+| `flows` | `list`, `get`, `search`, `history`, `diff` | List flows, read a graph, search node values and flow references, or compare GitHub versions |
 | `create_flow` | | Create a flow from a node and edge graph |
 | `edit_flow` | `patch_node`, `rename` | Change fields on one node without sending the whole flow, or rename a flow. Takes effect after the next deployment |
 | `update_flow` | | Replace a flow's nodes and edges and/or its status (a full replace, not a merge) |
-| `run_flow` | `test`, `execute` | Run a flow's saved version without deploying, or its deployed version |
+| `run_flow` | `test`, `execute`, `retry` | Test a saved version, run a deployed flow, or retry one failed run |
 | `generate_flow_skills` | | Generate one Claude Skill per flow (what it does, when to use it, how to call it) |
 
 ### Nodes and models
@@ -192,6 +192,7 @@ Every project tool takes a `projectId`. Your assistant gets it from `projects`, 
 | `run_node` | | Run a single node directly, outside a flow — for example post to Slack or scrape a page |
 | `models` | `list`, `providers`, `status` | List the model credentials in a project, the supported providers, or whether a model is available |
 | `create_model_credential` | | Add a model provider credential. You enter the key on a Lamatic page, never in the chat |
+| `setup_secret` | | Get a Studio link to add or replace a project secret by name |
 | `list_secrets` | | List secret names (never values) to reference in flows |
 
 ### Deployments and logs
@@ -215,6 +216,40 @@ Every project tool takes a `projectId`. Your assistant gets it from `projects`, 
 <Callout type="info">
   Before version 4.0 these tools had a `graph_` prefix and there were 43 of them (for example `graph_list_flows`, now `flows` with `action: "list"`). If you wrote prompts or allowlists against the old names, update them. A call to an old name is answered with the name to use instead.
 </Callout>
+
+### Compare flow versions
+
+Ask your assistant to **show the last five changes to a flow and compare the latest two**. You need the developer role or higher and a paid project with GitHub connected in Studio. If setup is incomplete, the assistant can give you a link to that project's **Settings → Integrations** page. Choose a repository and branch there. If GitHub rejects the connection, reconnect it in Studio.
+
+1. Call `flows` with `action: "history"`, `flowId`, `page: 1` and `limit: 5` to see commit messages, authors, dates and GitHub links.
+2. Call `flows` with `action: "diff"`, the same `flowId` and the full commit SHA in `to`. The result lists added, removed and modified nodes and edges, including changed field names. Set `from` to compare with a specific commit. Otherwise the comparison uses the previous commit for that file.
+
+History follows the current filename on the configured branch. A rename that changes the filename starts a new history. GitHub sync can fail after a successful Lamatic save. If the assistant reports a sync warning, check the integration before relying on history.
+
+### Set a project secret
+
+Ask your assistant to **set up a project secret named SHOP_KEY**. Give it only the name. Open the `setup_secret` link in Studio with the account that requested it. You need editor access or higher. Enter the value in Studio and confirm if it replaces an existing value. The link works once.
+
+After saving, ask the assistant to check the name with `list_secrets`. Redeploy flows running on pods to use the new value. Container flows pick it up automatically. Manage organization secrets in Studio.
+
+### Find runs by your own IDs
+
+Pass `sessionId` and optionally `userId` alongside `payload` on a deployed run. Use opaque identifiers of 1–256 characters. Anyone who can read the logs may see them. Keep personal details and secrets out of both fields.
+
+```json
+{ "action": "execute", "flowId": "your-flow-id", "payload": {}, "sessionId": "order-42", "userId": "buyer-7" }
+```
+
+Ask the assistant to find the run with `logs` using `action: "list"` and `sessionId: "order-42"`. Both filters match exactly within the selected date range. Lamatic still assigns each execution its own `requestId`.
+
+### Retry a failed run
+
+Call `run_flow` with `action: "retry"`, the failed run's `requestId` and an explicit `mode`. This requires `logs:read` and `flows:run`. The retry uses the original input and current deployment. For older runs, supply `startDate` and `endDate` around the original execution.
+
+- `from_failed_node` reuses earlier successful outputs, even if those nodes have changed. If the outputs are unavailable, the assistant must ask before switching to a full retry.
+- `full` starts over. This can repeat side effects such as sending an email or creating a CRM record twice.
+
+**Each retry is billed.** Follow the new request ID in `logs` to check the outcome. A queued response only confirms submission. Use Studio for bulk retries.
 
 ### Limits
 

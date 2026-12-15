@@ -87,6 +87,10 @@ const nextraConfig = withNextra({
        ],
       },
       {
+        source: "/.well-known/mcp-registry-auth",
+        headers: [{ key: "Content-Type", value: "text/plain; charset=utf-8" }],
+      },
+      {
         source: "/images/:path*",
         headers: [
           { key: "Access-Control-Allow-Origin", value: "*" },
@@ -127,15 +131,14 @@ const nextraConfig = withNextra({
   rewrites: async () => {
     return {
       beforeFiles: [
-        // Serve .md versions of docs pages dynamically from source MDX
-        {
-          source: "/:path*.md",
-          destination: "/api/md-src/:path*",
-        },
         ...rewrites.map(([source, destination]) => ({
           source,
           destination,
         })),
+      ],
+      afterFiles: [
+        // Let static Markdown such as /skill.md take precedence over MDX pages.
+        { source: "/:path*.md", destination: "/api/md-src/:path*" },
       ],
       fallback: [
         // These rewrites are checked after both pages/public files

@@ -37,7 +37,7 @@ Pick your client and you're connected in a few seconds.
     <a href="https://cursor.com/en/install-mcp?name=lamatic-docs&config=eyJ1cmwiOiJodHRwczovL2RvY21jcC5sYW1hdGljLmFpL2FwaS9tY3AifQ%3D%3D" target="_blank" rel="noreferrer">Add to Cursor</a>
   </Button>
   <Button variant="outline" size="sm" asChild>
-    <a href="vscode:mcp/install?%7B%22name%22%3A%22lamatic-docs%22%2C%22url%22%3A%22https%3A%2F%2Fdocmcp.lamatic.ai%2Fapi%2Fmcp%22%7D">Add to VS Code</a>
+    <a href="vscode:mcp/install?%7B%22name%22%3A%22lamatic-docs%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fdocmcp.lamatic.ai%2Fapi%2Fmcp%22%7D">Add to VS Code</a>
   </Button>
 </div>
 
@@ -47,7 +47,11 @@ Pick your client and you're connected in a few seconds.
 claude mcp add --transport http lamatic-docs https://docmcp.lamatic.ai/api/mcp
 ```
 
-### Claude Desktop, Windsurf, Cline, and other clients
+### Claude Desktop and claude.ai
+
+Open **Settings → Connectors → Add custom connector** and enter `https://docmcp.lamatic.ai/api/mcp`.
+
+### Cursor and other clients that support remote MCP URLs
 
 Add this to your MCP client config:
 
@@ -60,13 +64,6 @@ Add this to your MCP client config:
   }
 }
 ```
-
-For Claude Desktop specifically, the config file lives at:
-
-**macOS:** `~/Library/Application Support/Claude/claude_desktop_config.json`  
-**Windows:** `%APPDATA%\Claude\claude_desktop_config.json`
-
-Restart the client after saving. You should see a 🔌 tools icon in the chat input.
 
 ### Run it locally (npm)
 

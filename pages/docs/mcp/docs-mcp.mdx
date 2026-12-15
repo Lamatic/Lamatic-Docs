@@ -70,7 +70,7 @@ Restart the client after saving. You should see a 🔌 tools icon in the chat in
 
 ### Run it locally (npm)
 
-The same tools are on npm as [`@lamatic/docs-mcp`](https://www.npmjs.com/package/@lamatic/docs-mcp). It needs no configuration:
+Use [`@lamatic/docs-mcp`](https://www.npmjs.com/package/@lamatic/docs-mcp) to search documentation and browse kits without a token. For clients that use `mcpServers`, add the following configuration.
 
 ```json
 {
@@ -83,8 +83,25 @@ The same tools are on npm as [`@lamatic/docs-mcp`](https://www.npmjs.com/package
 }
 ```
 
+For **VS Code**, put this in `.vscode/mcp.json`.
+
+```json
+{
+  "servers": {
+    "lamatic-docs": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@lamatic/docs-mcp"
+      ]
+    }
+  }
+}
+```
+
 <Callout type="info">
-  Have a Lamatic account? [Lamatic MCP](/docs/mcp/lamatic-mcp) includes docs and starter kit tools too, alongside tools to build, deploy and run your flows, so you need only one server.
+  [Lamatic MCP](/docs/mcp/lamatic-mcp) can search docs and browse starter kits alongside your flows. Contributors still need the local Docs MCP for `kit_validate_structure`, `kit_auth_login` and `kit_revalidate_pr`.
 </Callout>
 
 ---

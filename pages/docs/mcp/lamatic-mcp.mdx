@@ -94,6 +94,34 @@ To run the server on your machine instead, use the [`@lamatic/mcp`](https://www.
 }
 ```
 
+For **VS Code**, put this in `.vscode/mcp.json`. VS Code prompts for the token so you can keep it out of the file.
+
+```json
+{
+  "servers": {
+    "lamatic": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@lamatic/mcp"
+      ],
+      "env": {
+        "LAMATIC_PAT": "${input:lamatic-pat}"
+      }
+    }
+  },
+  "inputs": [
+    {
+      "id": "lamatic-pat",
+      "type": "promptString",
+      "description": "Lamatic personal access token",
+      "password": true
+    }
+  ]
+}
+```
+
 For Claude Code:
 
 ```bash

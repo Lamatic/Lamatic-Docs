@@ -3,8 +3,9 @@ title: Lamatic Docs MCP
 description: Query Lamatic.ai documentation instantly using AI, powered by RAG and Model Context Protocol.
 ---
 
-import { Callout, Cards, Card } from 'nextra/components'
-import { Button } from '@/components/ui/button'
+import { Callout } from 'nextra/components'
+import { McpQuickConnectButtons, McpTypeCards } from '@/components/McpDocsWidgets'
+import { McpToolIcon } from '@/components/icons/mcp-tools'
 
 # Lamatic Docs MCP
 
@@ -32,14 +33,7 @@ It is powered by a RAG pipeline built entirely on Lamatic:
 
 Pick your client and you're connected in a few seconds.
 
-<div className="flex flex-wrap gap-3 my-4">
-  <Button variant="outline" size="sm" asChild>
-    <a href="https://cursor.com/en/install-mcp?name=lamatic-docs&config=eyJ1cmwiOiJodHRwczovL2RvY21jcC5sYW1hdGljLmFpL2FwaS9tY3AifQ%3D%3D" target="_blank" rel="noreferrer">Add to Cursor</a>
-  </Button>
-  <Button variant="outline" size="sm" asChild>
-    <a href="vscode:mcp/install?%7B%22name%22%3A%22lamatic-docs%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fdocmcp.lamatic.ai%2Fapi%2Fmcp%22%7D">Add to VS Code</a>
-  </Button>
-</div>
+<McpQuickConnectButtons server="docs" />
 
 ### Claude Code
 
@@ -172,12 +166,12 @@ The entire pipeline is built on Lamatic:
 
 | Client | Supported |
 |--------|-----------|
-| Claude Desktop | ✅ |
-| Claude Code | ✅ |
-| Cursor | ✅ |
-| VS Code (Copilot) | ✅ |
-| Windsurf | ✅ |
-| Cline | ✅ |
+| <McpToolIcon name="claude" /> Claude Desktop | ✅ |
+| <McpToolIcon name="claude" /> Claude Code | ✅ |
+| <McpToolIcon name="cursor" /> Cursor | ✅ |
+| <McpToolIcon name="vscode" /> VS Code (Copilot) | ✅ |
+| <McpToolIcon name="windsurf" /> Windsurf | ✅ |
+| <McpToolIcon name="cline" /> Cline | ✅ |
 | Any HTTP MCP client | ✅ |
 
 ---
@@ -196,9 +190,7 @@ The MCP is open source. You can view, fork, and contribute on GitHub:
 
 ## Other Lamatic MCP Servers
 
-- [MCP Overview](/docs/mcp): Compare Lamatic MCP, MCP Node, and Docs MCP
-- [Lamatic MCP](/docs/mcp/lamatic-mcp): Build, deploy and run your Lamatic flows from any AI assistant
-- [MCP Node](/docs/mcp/mcp-node): Call external MCP servers from inside a flow
+<McpTypeCards exclude="docs-mcp" />
 
 ---
 

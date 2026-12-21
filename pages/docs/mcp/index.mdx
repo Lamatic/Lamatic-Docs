@@ -4,7 +4,7 @@ description: Choose the right Lamatic MCP option. Use Lamatic MCP (https://mcp.l
 ---
 
 import { Callout } from 'nextra/components'
-import { Button } from '@/components/ui/button'
+import { McpTypeCards, McpQuickConnectButtons } from '@/components/McpDocsWidgets'
 
 # MCP in Lamatic
 
@@ -12,11 +12,7 @@ import { Button } from '@/components/ui/button'
 
 ## Which MCP should I use?
 
-| Option | Best for | Setup |
-| --- | --- | --- |
-| **[Lamatic MCP](/docs/mcp/lamatic-mcp)** | **Start here for most users.** Connect Claude, ChatGPT, Grok, Cursor, VS Code, or any AI tool to your Lamatic account to build, deploy, run, and debug flows. **Also includes Lamatic docs search and AgentKit starter kits.** | Connect `https://mcp.lamatic.ai/mcp` (browser OAuth) |
-| **[MCP Node](/docs/mcp/mcp-node)** | Connect *your Lamatic flow* to external third-party MCP servers (APIs, databases, internal tools) so AI nodes inside your flow can call them. | Studio → MCP/Tools → MCP |
-| **[Docs MCP](/docs/mcp/docs-mcp)** | Free, zero-account hosted MCP server for asking questions about Lamatic docs and AgentKit (or run locally as `npx -y @lamatic/docs-mcp` for AgentKit contributors). | Connect `https://docmcp.lamatic.ai/api/mcp` (no login) |
+<McpTypeCards />
 
 ---
 
@@ -24,23 +20,7 @@ import { Button } from '@/components/ui/button'
 
 Pick your AI client or install directly from its directory.
 
-<div className="flex flex-wrap gap-3 my-4">
-  <Button variant="outline" size="sm" asChild>
-    <a href="https://claude.ai/directory/lamatic" target="_blank" rel="noreferrer">Claude</a>
-  </Button>
-  <Button variant="outline" size="sm" asChild>
-    <a href="https://chatgpt.com/apps/lamatic" target="_blank" rel="noreferrer">ChatGPT</a>
-  </Button>
-  <Button variant="outline" size="sm" asChild>
-    <a href="https://grok-build.directory/plugins/lamatic" target="_blank" rel="noreferrer">Grok</a>
-  </Button>
-  <Button variant="outline" size="sm" asChild>
-    <a href="https://cursor.com/en/install-mcp?name=lamatic&config=eyJ1cmwiOiJodHRwczovL21jcC5sYW1hdGljLmFpL21jcCJ9" target="_blank" rel="noreferrer">Add to Cursor</a>
-  </Button>
-  <Button variant="outline" size="sm" asChild>
-    <a href="vscode:mcp/install?%7B%22name%22%3A%22lamatic%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A//mcp.lamatic.ai/mcp%22%7D">Add to VS Code</a>
-  </Button>
-</div>
+<McpQuickConnectButtons />
 
 ![Connect AI Tools dialog in Lamatic Studio showing AI Agent CLI, Web Clients, and IDE options](./img/connect-ai-tools.png)
 

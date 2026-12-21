@@ -4,7 +4,12 @@ description: Connect Claude, Cursor, VS Code or any MCP client to Lamatic at htt
 ---
 
 import { Callout, Tabs, Steps } from 'nextra/components'
-import { Button } from '@/components/ui/button'
+import {
+  McpQuickConnectButtons,
+  McpClientLogosGrid,
+  McpTypeCards,
+} from '@/components/McpDocsWidgets'
+import { McpToolIcon } from '@/components/icons/mcp-tools'
 
 # Lamatic MCP
 
@@ -22,23 +27,11 @@ There is nothing to install and no API key to copy. You sign in with your Lamati
 
 Install Lamatic MCP directly from your client's listing or one-click link:
 
-<div className="flex flex-wrap gap-3 my-4">
-  <Button variant="outline" size="sm" asChild>
-    <a href="https://claude.ai/directory/lamatic" target="_blank" rel="noreferrer">Claude</a>
-  </Button>
-  <Button variant="outline" size="sm" asChild>
-    <a href="https://chatgpt.com/apps/lamatic" target="_blank" rel="noreferrer">ChatGPT</a>
-  </Button>
-  <Button variant="outline" size="sm" asChild>
-    <a href="https://grok-build.directory/plugins/lamatic" target="_blank" rel="noreferrer">Grok</a>
-  </Button>
-  <Button variant="outline" size="sm" asChild>
-    <a href="https://cursor.com/en/install-mcp?name=lamatic&config=eyJ1cmwiOiJodHRwczovL21jcC5sYW1hdGljLmFpL21jcCJ9" target="_blank" rel="noreferrer">Add to Cursor</a>
-  </Button>
-  <Button variant="outline" size="sm" asChild>
-    <a href="vscode:mcp/install?%7B%22name%22%3A%22lamatic%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A//mcp.lamatic.ai/mcp%22%7D">Add to VS Code</a>
-  </Button>
-</div>
+<McpQuickConnectButtons />
+
+### Supported AI tools
+
+<McpClientLogosGrid />
 
 ### Connect from Lamatic Studio
 
@@ -79,7 +72,7 @@ In [Lamatic Studio](https://studio.lamatic.ai), **[AI Assistants](https://studio
 
     **Or add with a CLI command**
 
-    - **Claude Code:**
+    - <McpToolIcon name="claude" /> **Claude Code:**
 
       ```bash
       claude mcp add --transport http lamatic https://mcp.lamatic.ai/mcp
@@ -87,25 +80,25 @@ In [Lamatic Studio](https://studio.lamatic.ai), **[AI Assistants](https://studio
 
       Then run `/mcp`, pick **lamatic**, and choose **Authenticate**.
 
-    - **Codex:**
+    - <McpToolIcon name="codex" /> **Codex:**
 
       ```bash
       codex mcp add lamatic --url https://mcp.lamatic.ai/mcp
       ```
 
-    - **Gemini CLI:**
+    - <McpToolIcon name="gemini" /> **Gemini CLI:**
 
       ```bash
       gemini mcp add --transport http lamatic https://mcp.lamatic.ai/mcp
       ```
 
-    - **GitHub Copilot CLI:**
+    - <McpToolIcon name="github-copilot" /> **GitHub Copilot CLI:**
 
       ```bash
       copilot mcp add --transport http lamatic https://mcp.lamatic.ai/mcp
       ```
 
-    - **Goose:** Run `goose configure` → **Add Extension** → **Remote Extension (Streaming HTTP)** and enter `https://mcp.lamatic.ai/mcp`.
+    - <McpToolIcon name="goose" /> **Goose:** Run `goose configure` → **Add Extension** → **Remote Extension (Streaming HTTP)** and enter `https://mcp.lamatic.ai/mcp`.
   </Tabs.Tab>
 
   <Tabs.Tab>
@@ -113,9 +106,9 @@ In [Lamatic Studio](https://studio.lamatic.ai), **[AI Assistants](https://studio
 
     **Install from official listings (fastest)**
 
-    - **Claude (claude.ai and Claude Desktop):** [claude.ai/directory/lamatic](https://claude.ai/directory/lamatic)
-    - **ChatGPT:** [chatgpt.com/apps/lamatic](https://chatgpt.com/apps/lamatic)
-    - **Grok:** [grok-build.directory/plugins/lamatic](https://grok-build.directory/plugins/lamatic)
+    - <McpToolIcon name="claude" /> **Claude (claude.ai and Claude Desktop):** [claude.ai/directory/lamatic](https://claude.ai/directory/lamatic)
+    - <McpToolIcon name="chatgpt" /> **ChatGPT:** [chatgpt.com/apps/lamatic](https://chatgpt.com/apps/lamatic)
+    - <McpToolIcon name="grok" /> **Grok:** [grok-build.directory/plugins/lamatic](https://grok-build.directory/plugins/lamatic)
 
     **Manual custom connector setup**
 
@@ -160,13 +153,13 @@ In [Lamatic Studio](https://studio.lamatic.ai), **[AI Assistants](https://studio
 
     | IDE | Where to add |
     | --- | --- |
-    | **Cursor** | Click **Add to Cursor** above, or `.cursor/mcp.json` (project) / `~/.cursor/mcp.json` (global) |
-    | **Antigravity** | MCP Servers panel or `mcp_config.json` |
-    | **Windsurf** | `~/.codeium/windsurf/mcp_config.json` |
-    | **Cline** | **MCP Servers → Configure MCP Servers** (`cline_mcp_settings.json`) |
-    | **Zed** | `~/.config/zed/settings.json` → add remote MCP server `https://mcp.lamatic.ai/mcp` |
+    | <McpToolIcon name="cursor" /> **Cursor** | Click **Add to Cursor** above, or `.cursor/mcp.json` (project) / `~/.cursor/mcp.json` (global) |
+    | <McpToolIcon name="antigravity" /> **Antigravity** | MCP Servers panel or `mcp_config.json` |
+    | <McpToolIcon name="windsurf" /> **Windsurf** | `~/.codeium/windsurf/mcp_config.json` |
+    | <McpToolIcon name="cline" /> **Cline** | **MCP Servers → Configure MCP Servers** (`cline_mcp_settings.json`) |
+    | <McpToolIcon name="zed" /> **Zed** | `~/.config/zed/settings.json` → add remote MCP server `https://mcp.lamatic.ai/mcp` |
 
-    **VS Code**
+    <McpToolIcon name="vscode" /> **VS Code**
 
     Use the **Add to VS Code** button above, or add this to `.vscode/mcp.json`:
 
@@ -444,6 +437,8 @@ why did the last run of the Onboarding flow fail?
 ---
 
 ## Links
+
+<McpTypeCards exclude="lamatic-mcp" />
 
 - [MCP Overview](/docs/mcp): compare Lamatic MCP, MCP Node, and Docs MCP
 - [Connected apps](https://studio.lamatic.ai/pat) in Lamatic Studio

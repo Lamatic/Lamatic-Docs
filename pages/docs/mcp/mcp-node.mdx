@@ -3,9 +3,15 @@ title: MCP Node
 description: Connect Lamatic flows to external MCP servers. Securely access third-party data sources and tools through the Model Context Protocol.
 ---
 
+import { McpTypeCards } from '@/components/McpDocsWidgets'
+
 # MCP Node
 
 Model Context Protocol (MCP) is a standardized protocol that enables AI models to securely access external data sources and tools through a structured interface. It provides a secure, efficient, and standardized way for AI applications to interact with external resources, databases, APIs, and tools without compromising security or performance.
+
+<Callout type="info">
+  **MCP Node** lets your Lamatic flow call tools from external MCP servers. To connect external AI assistants (Claude, ChatGPT, Grok, Cursor, VS Code) to your Lamatic projects, use **[Lamatic MCP](/docs/mcp/lamatic-mcp)** instead (see [MCP Overview](/docs/mcp) to compare all options).
+</Callout>
 
 ![mcp-overview](../mcp-tools/img/mcp-overview.png)
 
@@ -147,3 +153,7 @@ The MCP node allows you to:
 2. **Verify Configuration** – Ensure all connection parameters are correct
 3. **Test Connectivity** – Use simple test calls to verify server accessibility
 4. **Monitor Performance** – Track response times and identify bottlenecks
+
+## Related MCP Docs
+
+<McpTypeCards exclude="mcp-node" />

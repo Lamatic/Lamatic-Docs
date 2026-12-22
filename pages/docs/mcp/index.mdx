@@ -1,19 +1,30 @@
 ---
 title: MCP Overview
-description: Lamatic's three MCP products. Lamatic MCP (https://mcp.lamatic.ai/mcp) connects AI assistants to your projects, MCP Node lets flows call external MCP servers, and Docs MCP answers questions about Lamatic.
+description: Choose the right Lamatic MCP option. Use Lamatic MCP (https://mcp.lamatic.ai/mcp) to connect AI assistants to your projects, MCP Node to call external MCP servers from flows, and Docs MCP for free docs search.
 ---
 
 import { Callout } from 'nextra/components'
+import { McpTypeCards, McpQuickConnectButtons } from '@/components/McpDocsWidgets'
 
 # MCP in Lamatic
 
-[Model Context Protocol (MCP)](https://modelcontextprotocol.io) is an open standard for connecting AI assistants to external systems, data sources, APIs, tools, and services through one uniform interface.
+[Model Context Protocol (MCP)](https://modelcontextprotocol.io) is an open standard for connecting AI assistants to external systems, data sources, APIs, tools, and services through one uniform interface. Lamatic offers three MCP options depending on whether an AI assistant is connecting to Lamatic or a Lamatic flow is connecting to an external service.
 
-Lamatic ships three MCP products, each covering a different direction of the protocol:
+## Which MCP should I use?
 
-- **[Lamatic MCP](/docs/mcp/lamatic-mcp)** is a hosted MCP server at `https://mcp.lamatic.ai/mcp`. It lets AI assistants build, deploy, run and debug your flows.
-- **[MCP Node](/docs/mcp/mcp-node)** lets your flow consume tools from any external MCP server.
-- **[Docs MCP](/docs/mcp/docs-mcp)** is a hosted MCP server that answers questions about Lamatic itself.
+<McpTypeCards />
+
+---
+
+## Quick connect: Lamatic MCP
+
+Pick your AI client or install directly from its directory.
+
+<McpQuickConnectButtons />
+
+![Connect AI Tools dialog in Lamatic Studio showing AI Agent CLI, Web Clients, and IDE options](./img/connect-ai-tools.png)
+
+See the [Lamatic MCP setup guide](/docs/mcp/lamatic-mcp) for copy-paste configs for CLI tools, web clients, IDEs, and local `npm` setup.
 
 ---
 
@@ -21,9 +32,12 @@ Lamatic ships three MCP products, each covering a different direction of the pro
 
 ### Lamatic MCP: work on your projects from any AI assistant
 
-[Lamatic MCP](/docs/mcp/lamatic-mcp) (formerly Graph MCP) connects Claude, Cursor, VS Code or any MCP client to your Lamatic organization. Add `https://mcp.lamatic.ai/mcp` to your client and sign in with your Lamatic account. Your assistant can then list projects, create and edit flows, deploy them, run them, read logs, work with D1 and VectorDB, and search the docs and starter kits. To run it locally instead, use `npx -y @lamatic/mcp` with a personal access token.
+[Lamatic MCP](/docs/mcp/lamatic-mcp) (formerly Graph MCP) connects Claude, ChatGPT, Grok, Cursor, VS Code, or any MCP client to your Lamatic organization. Add `https://mcp.lamatic.ai/mcp` to your client and sign in with your Lamatic account. Your assistant can then list projects, create and edit flows, deploy them, run them, read logs, work with D1 and VectorDB, and search the docs and starter kits—so if you connect Lamatic MCP, you do not need to add Docs MCP separately.
 
-**Use it when** you want an AI assistant to build or drive your flows. For example, a developer in Cursor asking for a new flow, deploying it, and running it to check the result.
+- **Hosted (recommended):** `https://mcp.lamatic.ai/mcp` with browser OAuth 2.1.
+- **Local (`npm`):** `npx -y @lamatic/mcp` with a personal access token (`LAMATIC_PAT`) scoped to one project.
+
+**Use it when** you want an AI assistant to build, deploy, run, or debug your flows. For example, a developer in Cursor asking for a new flow, deploying it, and running it to check the result.
 
 ### MCP Node: consume external MCP servers
 
@@ -33,23 +47,26 @@ The [MCP Node](/docs/mcp/mcp-node) connects your Lamatic flow to an existing MCP
 
 ### Docs MCP: query Lamatic docs from any AI assistant
 
-[Docs MCP](/docs/mcp/docs-mcp) is a hosted MCP server that Lamatic maintains. It indexes [lamatic.ai/docs](https://lamatic.ai/docs) into a RAG pipeline and exposes a `query_docs` tool. Any MCP client can ask natural-language questions about Lamatic and get answers with references. No setup, no API key, no Lamatic account. It also runs locally as `npx -y @lamatic/docs-mcp`.
+[Docs MCP](/docs/mcp/docs-mcp) is a hosted MCP server that Lamatic maintains. It indexes [lamatic.ai/docs](https://lamatic.ai/docs) into a RAG pipeline and exposes a `query_docs` tool along with AgentKit tools. Any MCP client can ask natural-language questions about Lamatic and get answers with references. No setup, no API key, no Lamatic account.
 
-**Use it when** you want your AI assistant to answer questions about Lamatic itself (its nodes, agents, integrations and error messages) instead of you searching the docs manually.
+- **Hosted:** `https://docmcp.lamatic.ai/api/mcp` (free, no login).
+- **Local (`npm`):** `npx -y @lamatic/docs-mcp` (adds local AgentKit contributor tools).
+
+**Use it when** you want free, no-account docs search—or when you are contributing starter kits to AgentKit and need the local validation tools.
 
 ---
 
-## When to use which
+## Compare all three MCPs
 
-|                      | Lamatic MCP                                         | MCP Node                                 | Docs MCP                                                      |
-| -------------------- | --------------------------------------------------- | ---------------------------------------- | ------------------------------------------------------------- |
-| **Direction**        | External MCP client → your Lamatic projects         | Lamatic flow → external MCP server       | External MCP client → Lamatic-hosted docs server              |
-| **Role**             | Server (hosted by Lamatic)                          | Client (consumer)                        | Server (hosted by Lamatic)                                    |
-| **What you provide** | A Lamatic account                                   | The URL of an external MCP server        | Nothing                                                       |
-| **What you get**     | Tools to build, deploy, run and debug flows         | External tools available inside the flow | A `query_docs` tool that answers questions about Lamatic      |
-| **Typical caller**   | Claude, Cursor, VS Code, custom agents              | AI nodes inside your flow                | Claude, Cursor, anyone reading the docs                       |
-| **Auth model**       | Sign in with your Lamatic account (OAuth)           | Headers and API keys you set on the node | None (free to use)                                            |
-| **Setup location**   | Add `https://mcp.lamatic.ai/mcp` to your client     | Studio → MCP/Tools → MCP                 | Add `https://docmcp.lamatic.ai/api/mcp` to your client config |
+|                      | Lamatic MCP                                                                      | MCP Node                                 | Docs MCP                                                                    |
+| -------------------- | -------------------------------------------------------------------------------- | ---------------------------------------- | --------------------------------------------------------------------------- |
+| **Direction**        | External MCP client → your Lamatic projects                                      | Lamatic flow → external MCP server       | External MCP client → Lamatic-hosted docs server                            |
+| **Role**             | Server (hosted by Lamatic)                                                       | Client (consumer)                        | Server (hosted by Lamatic)                                                  |
+| **What you provide** | A Lamatic account                                                                | The URL of an external MCP server        | Nothing                                                                     |
+| **What you get**     | Tools to build, deploy, run, and debug flows—plus docs search and starter kits   | External tools available inside the flow | A `query_docs` tool and AgentKit repo tools                                 |
+| **Typical caller**   | Claude, ChatGPT, Grok, Cursor, VS Code, custom agents                            | AI nodes inside your flow                | Claude, Cursor, anyone reading the docs, AgentKit contributors              |
+| **Auth model**       | Sign in with your Lamatic account (OAuth), or `LAMATIC_PAT` when running locally | Headers and API keys you set on the node | None (free to use)                                                          |
+| **Setup location**   | Hosted: `https://mcp.lamatic.ai/mcp` · Local: `npx -y @lamatic/mcp`              | Studio → MCP/Tools → MCP                 | Hosted: `https://docmcp.lamatic.ai/api/mcp` · Local: `npx -y @lamatic/docs-mcp` |
 
 <Callout type="info">
   The npm packages `@lamatic/mcp` 1.x, `@lamatic/graph-mcp` and `@lamatic/dev-mcp`, and the org and project API keys they needed, are deprecated. Use Lamatic MCP instead.
@@ -59,7 +76,7 @@ The [MCP Node](/docs/mcp/mcp-node) connects your Lamatic flow to an existing MCP
 
 ## Quick chooser
 
-- "I want Claude or Cursor to build, deploy or run my Lamatic flows." → [Lamatic MCP](/docs/mcp/lamatic-mcp)
+- "I want Claude, ChatGPT, Grok, or Cursor to build, deploy, run, or debug my Lamatic flows (and answer docs questions)." → [Lamatic MCP](/docs/mcp/lamatic-mcp)
 - "I want my flow to use tools from an external service via MCP." → [MCP Node](/docs/mcp/mcp-node)
-- "I want my AI assistant to answer questions about Lamatic itself." → [Docs MCP](/docs/mcp/docs-mcp)
-- All of the above. → Connect Lamatic MCP and Docs MCP to your assistant, and use MCP Node inside the flows it builds.
+- "I only want Lamatic docs search with no account, or I'm contributing AgentKit kits." → [Docs MCP](/docs/mcp/docs-mcp)
+- "I want all of the above." → Connect [Lamatic MCP](/docs/mcp/lamatic-mcp) to your AI assistant (it already includes docs and starter kits), and use [MCP Node](/docs/mcp/mcp-node) inside the flows it builds.

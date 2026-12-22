@@ -163,7 +163,7 @@
 ## Mcp
 
 - [Lamatic Docs MCP](https://lamatic.ai/docs/mcp/docs-mcp.md): Query Lamatic.ai documentation instantly using AI, powered by RAG and Model Context Protocol.
-- [MCP Overview](https://lamatic.ai/docs/mcp.md): Lamatic's three MCP products. Lamatic MCP (https://mcp.lamatic.ai/mcp) connects AI assistants to your projects, MCP Node lets flows call external MCP servers, and Docs MCP answers questions about Lamatic.
+- [MCP Overview](https://lamatic.ai/docs/mcp.md): Choose the right Lamatic MCP option. Use Lamatic MCP (https://mcp.lamatic.ai/mcp) to connect AI assistants to your projects, MCP Node to call external MCP servers from flows, and Docs MCP for free docs search.
 - [Lamatic MCP](https://lamatic.ai/docs/mcp/lamatic-mcp.md): Connect Claude, Cursor, VS Code or any MCP client to Lamatic at https://mcp.lamatic.ai/mcp. Sign in with OAuth, then build, deploy, run and debug your flows in natural language.
 - [MCP Node](https://lamatic.ai/docs/mcp/mcp-node.md): Connect Lamatic flows to external MCP servers. Securely access third-party data sources and tools through the Model Context Protocol.
 

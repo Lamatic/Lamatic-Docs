@@ -125,6 +125,7 @@ function cleanBody(body) {
     .replace(/<NodeOverview[\s\S]*?\/>/g, "")
     .replace(/<NodeTypeInfo[\s\S]*?\/>/g, "")
     .replace(/<CopyPageMarkdown[\s\S]*?\/>/g, "")
+    .replace(/<Mcp(?:TypeCards|QuickConnectButtons|ClientLogosGrid|ToolIcon)[\s\S]*?\/>/g, "")
     .replace(/\n{3,}/g, "\n\n")
     .trim();
 }

@@ -15111,7 +15111,7 @@ It is powered by a RAG pipeline built entirely on Lamatic:
 - **Next.js + Vercel** exposes the MCP endpoint publicly
 
 <Callout type="info">
-  The MCP is free to use. No API key or account required.
+  The Docs MCP is free to use—no API key or account required. Already using **[Lamatic MCP](/docs/mcp/lamatic-mcp)**? Docs search and AgentKit starter kits are already built in. Use **Docs MCP** when you want free, no-account docs access or local AgentKit contributor tools.
 </Callout>
 
 ---
@@ -15119,15 +15119,6 @@ It is powered by a RAG pipeline built entirely on Lamatic:
 ## Install
 
 Pick your client and you're connected in a few seconds.
-
-<div className="flex flex-wrap gap-3 my-4">
-  <Button variant="outline" size="sm" asChild>
-    <a href="https://cursor.com/en/install-mcp?name=lamatic-docs&config=eyJ1cmwiOiJodHRwczovL2RvY21jcC5sYW1hdGljLmFpL2FwaS9tY3AifQ%3D%3D" target="_blank" rel="noreferrer">Add to Cursor</a>
-  </Button>
-  <Button variant="outline" size="sm" asChild>
-    <a href="vscode:mcp/install?%7B%22name%22%3A%22lamatic-docs%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fdocmcp.lamatic.ai%2Fapi%2Fmcp%22%7D">Add to VS Code</a>
-  </Button>
-</div>
 
 ### Claude Code
 
@@ -15260,12 +15251,12 @@ The entire pipeline is built on Lamatic:
 
 | Client | Supported |
 |--------|-----------|
-| Claude Desktop | ✅ |
-| Claude Code | ✅ |
-| Cursor | ✅ |
-| VS Code (Copilot) | ✅ |
-| Windsurf | ✅ |
-| Cline | ✅ |
+|  Claude Desktop | ✅ |
+|  Claude Code | ✅ |
+|  Cursor | ✅ |
+|  VS Code (Copilot) | ✅ |
+|  Windsurf | ✅ |
+|  Cline | ✅ |
 | Any HTTP MCP client | ✅ |
 
 ---
@@ -15283,8 +15274,6 @@ The MCP is open source. You can view, fork, and contribute on GitHub:
 ---
 
 ## Other Lamatic MCP Servers
-
-- [Lamatic MCP](/docs/mcp/lamatic-mcp): Build, deploy and run your Lamatic flows from any AI assistant
 
 ---
 
@@ -15305,13 +15294,19 @@ Source: https://lamatic.ai/docs/mcp.md
 
 # MCP in Lamatic
 
-[Model Context Protocol (MCP)](https://modelcontextprotocol.io) is an open standard for connecting AI assistants to external systems, data sources, APIs, tools, and services through one uniform interface.
+[Model Context Protocol (MCP)](https://modelcontextprotocol.io) is an open standard for connecting AI assistants to external systems, data sources, APIs, tools, and services through one uniform interface. Lamatic offers three MCP options depending on whether an AI assistant is connecting to Lamatic or a Lamatic flow is connecting to an external service.
 
-Lamatic ships three MCP products, each covering a different direction of the protocol:
+## Which MCP should I use?
 
-- **[Lamatic MCP](/docs/mcp/lamatic-mcp)** is a hosted MCP server at `https://mcp.lamatic.ai/mcp`. It lets AI assistants build, deploy, run and debug your flows.
-- **[MCP Node](/docs/mcp/mcp-node)** lets your flow consume tools from any external MCP server.
-- **[Docs MCP](/docs/mcp/docs-mcp)** is a hosted MCP server that answers questions about Lamatic itself.
+---
+
+## Quick connect: Lamatic MCP
+
+Pick your AI client or install directly from its directory.
+
+![Connect AI Tools dialog in Lamatic Studio showing AI Agent CLI, Web Clients, and IDE options](./img/connect-ai-tools.png)
+
+See the [Lamatic MCP setup guide](/docs/mcp/lamatic-mcp) for copy-paste configs for CLI tools, web clients, IDEs, and local `npm` setup.
 
 ---
 
@@ -15319,9 +15314,12 @@ Lamatic ships three MCP products, each covering a different direction of the pro
 
 ### Lamatic MCP: work on your projects from any AI assistant
 
-[Lamatic MCP](/docs/mcp/lamatic-mcp) (formerly Graph MCP) connects Claude, Cursor, VS Code or any MCP client to your Lamatic organization. Add `https://mcp.lamatic.ai/mcp` to your client and sign in with your Lamatic account. Your assistant can then list projects, create and edit flows, deploy them, run them, read logs, work with D1 and VectorDB, and search the docs and starter kits. To run it locally instead, use `npx -y @lamatic/mcp` with a personal access token.
+[Lamatic MCP](/docs/mcp/lamatic-mcp) (formerly Graph MCP) connects Claude, ChatGPT, Grok, Cursor, VS Code, or any MCP client to your Lamatic organization. Add `https://mcp.lamatic.ai/mcp` to your client and sign in with your Lamatic account. Your assistant can then list projects, create and edit flows, deploy them, run them, read logs, work with D1 and VectorDB, and search the docs and starter kits—so if you connect Lamatic MCP, you do not need to add Docs MCP separately.
 
-**Use it when** you want an AI assistant to build or drive your flows. For example, a developer in Cursor asking for a new flow, deploying it, and running it to check the result.
+- **Hosted (recommended):** `https://mcp.lamatic.ai/mcp` with browser OAuth 2.1.
+- **Local (`npm`):** `npx -y @lamatic/mcp` with a personal access token (`LAMATIC_PAT`) scoped to one project.
+
+**Use it when** you want an AI assistant to build, deploy, run, or debug your flows. For example, a developer in Cursor asking for a new flow, deploying it, and running it to check the result.
 
 ### MCP Node: consume external MCP servers
 
@@ -15331,23 +15329,26 @@ The [MCP Node](/docs/mcp/mcp-node) connects your Lamatic flow to an existing MCP
 
 ### Docs MCP: query Lamatic docs from any AI assistant
 
-[Docs MCP](/docs/mcp/docs-mcp) is a hosted MCP server that Lamatic maintains. It indexes [lamatic.ai/docs](https://lamatic.ai/docs) into a RAG pipeline and exposes a `query_docs` tool. Any MCP client can ask natural-language questions about Lamatic and get answers with references. No setup, no API key, no Lamatic account. It also runs locally as `npx -y @lamatic/docs-mcp`.
+[Docs MCP](/docs/mcp/docs-mcp) is a hosted MCP server that Lamatic maintains. It indexes [lamatic.ai/docs](https://lamatic.ai/docs) into a RAG pipeline and exposes a `query_docs` tool along with AgentKit tools. Any MCP client can ask natural-language questions about Lamatic and get answers with references. No setup, no API key, no Lamatic account.
 
-**Use it when** you want your AI assistant to answer questions about Lamatic itself (its nodes, agents, integrations and error messages) instead of you searching the docs manually.
+- **Hosted:** `https://docmcp.lamatic.ai/api/mcp` (free, no login).
+- **Local (`npm`):** `npx -y @lamatic/docs-mcp` (adds local AgentKit contributor tools).
+
+**Use it when** you want free, no-account docs search—or when you are contributing starter kits to AgentKit and need the local validation tools.
 
 ---
 
-## When to use which
+## Compare all three MCPs
 
-|                      | Lamatic MCP                                         | MCP Node                                 | Docs MCP                                                      |
-| -------------------- | --------------------------------------------------- | ---------------------------------------- | ------------------------------------------------------------- |
-| **Direction**        | External MCP client → your Lamatic projects         | Lamatic flow → external MCP server       | External MCP client → Lamatic-hosted docs server              |
-| **Role**             | Server (hosted by Lamatic)                          | Client (consumer)                        | Server (hosted by Lamatic)                                    |
-| **What you provide** | A Lamatic account                                   | The URL of an external MCP server        | Nothing                                                       |
-| **What you get**     | Tools to build, deploy, run and debug flows         | External tools available inside the flow | A `query_docs` tool that answers questions about Lamatic      |
-| **Typical caller**   | Claude, Cursor, VS Code, custom agents              | AI nodes inside your flow                | Claude, Cursor, anyone reading the docs                       |
-| **Auth model**       | Sign in with your Lamatic account (OAuth)           | Headers and API keys you set on the node | None (free to use)                                            |
-| **Setup location**   | Add `https://mcp.lamatic.ai/mcp` to your client     | Studio → MCP/Tools → MCP                 | Add `https://docmcp.lamatic.ai/api/mcp` to your client config |
+|                      | Lamatic MCP                                                                      | MCP Node                                 | Docs MCP                                                                    |
+| -------------------- | -------------------------------------------------------------------------------- | ---------------------------------------- | --------------------------------------------------------------------------- |
+| **Direction**        | External MCP client → your Lamatic projects                                      | Lamatic flow → external MCP server       | External MCP client → Lamatic-hosted docs server                            |
+| **Role**             | Server (hosted by Lamatic)                                                       | Client (consumer)                        | Server (hosted by Lamatic)                                                  |
+| **What you provide** | A Lamatic account                                                                | The URL of an external MCP server        | Nothing                                                                     |
+| **What you get**     | Tools to build, deploy, run, and debug flows—plus docs search and starter kits   | External tools available inside the flow | A `query_docs` tool and AgentKit repo tools                                 |
+| **Typical caller**   | Claude, ChatGPT, Grok, Cursor, VS Code, custom agents                            | AI nodes inside your flow                | Claude, Cursor, anyone reading the docs, AgentKit contributors              |
+| **Auth model**       | Sign in with your Lamatic account (OAuth), or `LAMATIC_PAT` when running locally | Headers and API keys you set on the node | None (free to use)                                                          |
+| **Setup location**   | Hosted: `https://mcp.lamatic.ai/mcp` · Local: `npx -y @lamatic/mcp`              | Studio → MCP/Tools → MCP                 | Hosted: `https://docmcp.lamatic.ai/api/mcp` · Local: `npx -y @lamatic/docs-mcp` |
 
 <Callout type="info">
   The npm packages `@lamatic/mcp` 1.x, `@lamatic/graph-mcp` and `@lamatic/dev-mcp`, and the org and project API keys they needed, are deprecated. Use Lamatic MCP instead.
@@ -15357,10 +15358,10 @@ The [MCP Node](/docs/mcp/mcp-node) connects your Lamatic flow to an existing MCP
 
 ## Quick chooser
 
-- "I want Claude or Cursor to build, deploy or run my Lamatic flows." → [Lamatic MCP](/docs/mcp/lamatic-mcp)
+- "I want Claude, ChatGPT, Grok, or Cursor to build, deploy, run, or debug my Lamatic flows (and answer docs questions)." → [Lamatic MCP](/docs/mcp/lamatic-mcp)
 - "I want my flow to use tools from an external service via MCP." → [MCP Node](/docs/mcp/mcp-node)
-- "I want my AI assistant to answer questions about Lamatic itself." → [Docs MCP](/docs/mcp/docs-mcp)
-- All of the above. → Connect Lamatic MCP and Docs MCP to your assistant, and use MCP Node inside the flows it builds.
+- "I only want Lamatic docs search with no account, or I'm contributing AgentKit kits." → [Docs MCP](/docs/mcp/docs-mcp)
+- "I want all of the above." → Connect [Lamatic MCP](/docs/mcp/lamatic-mcp) to your AI assistant (it already includes docs and starter kits), and use [MCP Node](/docs/mcp/mcp-node) inside the flows it builds.
 
 
 ---
@@ -15373,127 +15374,224 @@ Source: https://lamatic.ai/docs/mcp/lamatic-mcp.md
 
 > Build, deploy, run and debug your Lamatic flows from any AI assistant.
 
-**Lamatic MCP** (formerly Graph MCP) is a hosted [Model Context Protocol](https://modelcontextprotocol.io) server at **`https://mcp.lamatic.ai/mcp`**. Connect Claude, Cursor, VS Code or any other MCP client and your assistant can list your projects, create and edit flows, deploy them, run them, read logs, and work with your D1 database and VectorDB collections.
+**Lamatic MCP** (formerly Graph MCP) is a hosted [Model Context Protocol](https://modelcontextprotocol.io) server at **`https://mcp.lamatic.ai/mcp`**. Connect Claude, ChatGPT, Grok, Cursor, VS Code or any other MCP client and your assistant can list your projects, create and edit flows, deploy them, run them, read logs, and work with your D1 database and VectorDB collections—plus search Lamatic docs and AgentKit starter kits.
 
 There is nothing to install and no API key to copy. You sign in with your Lamatic account in the browser (OAuth 2.1 with PKCE), and the client keeps its own short-lived tokens that refresh automatically.
-
-<Callout type="warning">
-  **Using `@lamatic/mcp` 1.x, `@lamatic/graph-mcp` or `@lamatic/dev-mcp` from npm?** Those packages, and the `graph_auth_login` / `dev_auth_login` tools that took an org API key (`lt-org-…`) and project API key (`lt-mmup-…`), are deprecated. Remove them from your MCP config and connect to `https://mcp.lamatic.ai/mcp` instead. `npx -y @lamatic/mcp` now installs 4.x, which ignores the 1.x settings; to keep 1.x running until you switch, use `npx -y @lamatic/mcp@1`.
-</Callout>
 
 ---
 
 ## Connect
 
-In Lamatic Studio, **[AI Assistants](https://studio.lamatic.ai)** in the sidebar shows the setup for your client, ready to copy.
+### Quick install & MCP directories
 
-<div className="flex flex-wrap gap-3 my-4">
-  <Button variant="outline" size="sm" asChild>
-    <a href="https://cursor.com/en/install-mcp?name=lamatic&config=eyJ1cmwiOiJodHRwczovL21jcC5sYW1hdGljLmFpL21jcCJ9" target="_blank" rel="noreferrer">Add to Cursor</a>
-  </Button>
-  <Button variant="outline" size="sm" asChild>
-    <a href="vscode:mcp/install?%7B%22name%22%3A%22lamatic%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A//mcp.lamatic.ai/mcp%22%7D">Add to VS Code</a>
-  </Button>
-</div>
+Install Lamatic MCP directly from your client's listing or one-click link:
 
-### Claude Code
+### Supported AI tools
 
-```bash
-claude mcp add --transport http lamatic https://mcp.lamatic.ai/mcp
-```
+### Connect from Lamatic Studio
 
-Then run `/mcp`, pick **lamatic**, and choose **Authenticate**.
+In [Lamatic Studio](https://studio.lamatic.ai), **[AI Assistants](https://studio.lamatic.ai)** in the sidebar opens the **Connect AI Tools** dialog with copy-ready setup instructions for every supported client and the server URL `https://mcp.lamatic.ai/mcp`.
 
-### Claude (claude.ai and Claude Desktop)
+![Connect AI Tools dialog in Lamatic Studio listing AI Agent CLI, Web Clients, and IDE options with the https://mcp.lamatic.ai/mcp server URL](./img/connect-ai-tools.png)
 
-Go to **Settings → Connectors → Add custom connector** and enter `https://mcp.lamatic.ai/mcp`. Claude asks you to sign in the first time you use it.
+### Setup by client
 
-### Cursor
+<Tabs items={['AI Agent CLI', 'Web Clients', 'IDE', 'Local (npm)']}>
+  <Tabs.Tab>
+    Works with **Claude Code**, **Codex**, **Gemini CLI**, **GitHub Copilot CLI**, and **Goose**.
 
-Use the **Add to Cursor** button above, or add this to your MCP config file:
+    **Project configuration (`.mcp.json`) — recommended for teams**
 
-```json
-{
-  "mcpServers": {
-    "lamatic": {
-      "url": "https://mcp.lamatic.ai/mcp"
-    }
-  }
-}
-```
+    <Steps>
+    ### Add the configuration
 
-### VS Code
+    Create this file in your project root or merge the server into your existing configuration:
 
-Use the **Add to VS Code** button above, or add this to `.vscode/mcp.json`:
-
-```json
-{
-  "servers": {
-    "lamatic": {
-      "type": "http",
-      "url": "https://mcp.lamatic.ai/mcp"
-    }
-  }
-}
-```
-
-### Other clients
-
-Any client that supports remote (Streamable HTTP) MCP servers with OAuth works. Add `https://mcp.lamatic.ai/mcp` as the server URL.
-
-### Run it locally (npm)
-
-To run the server on your machine instead, use the [`@lamatic/mcp`](https://www.npmjs.com/package/@lamatic/mcp) package with a personal access token. Create one at **[studio.lamatic.ai/pat/new](https://studio.lamatic.ai/pat/new)**: pick a project and permissions, and Studio shows the config for your client. A token covers one project.
-
-```json
-{
-  "mcpServers": {
-    "lamatic": {
-      "command": "npx",
-      "args": ["-y", "@lamatic/mcp"],
-      "env": { "LAMATIC_PAT": "lam_pat_..." }
-    }
-  }
-}
-```
-
-For **VS Code**, put this in `.vscode/mcp.json`. VS Code prompts for the token so you can keep it out of the file.
-
-```json
-{
-  "servers": {
-    "lamatic": {
-      "type": "stdio",
-      "command": "npx",
-      "args": [
-        "-y",
-        "@lamatic/mcp"
-      ],
-      "env": {
-        "LAMATIC_PAT": "${input:lamatic-pat}"
+    ```json filename=".mcp.json"
+    {
+      "mcpServers": {
+        "lamatic": {
+          "type": "http",
+          "url": "https://mcp.lamatic.ai/mcp"
+        }
       }
     }
-  },
-  "inputs": [
+    ```
+
+    This adds Lamatic to this project only. Anyone who opens the project in Claude Code (or another compatible CLI client) gets it too.
+
+    ### Restart and sign in
+
+    Save the file and restart Claude Code (or your CLI client). Sign in to Lamatic when prompted.
+    </Steps>
+
+    **Or add with a CLI command**
+
+    -  **Claude Code:**
+
+      ```bash
+      claude mcp add --transport http lamatic https://mcp.lamatic.ai/mcp
+      ```
+
+      Then run `/mcp`, pick **lamatic**, and choose **Authenticate**.
+
+    -  **Codex:**
+
+      ```bash
+      codex mcp add lamatic --url https://mcp.lamatic.ai/mcp
+      ```
+
+    -  **Gemini CLI:**
+
+      ```bash
+      gemini mcp add --transport http lamatic https://mcp.lamatic.ai/mcp
+      ```
+
+    -  **GitHub Copilot CLI:**
+
+      ```bash
+      copilot mcp add --transport http lamatic https://mcp.lamatic.ai/mcp
+      ```
+
+    -  **Goose:** Run `goose configure` → **Add Extension** → **Remote Extension (Streaming HTTP)** and enter `https://mcp.lamatic.ai/mcp`.
+  </Tabs.Tab>
+
+  <Tabs.Tab>
+    Works with **Claude.ai**, **ChatGPT**, and **Grok**. Nothing to install.
+
+    **Install from official listings (fastest)**
+
+    -  **Claude (claude.ai and Claude Desktop):** [claude.ai/directory/lamatic](https://claude.ai/directory/lamatic)
+    -  **ChatGPT:** [chatgpt.com/apps/lamatic](https://chatgpt.com/apps/lamatic)
+    -  **Grok:** [grok-build.directory/plugins/lamatic](https://grok-build.directory/plugins/lamatic)
+
+    **Manual custom connector setup**
+
+    If you prefer adding Lamatic as a custom connector manually:
+
+    ![Claude.ai connector details in Lamatic Studio showing Name Lamatic, Server URL https://mcp.lamatic.ai/mcp, and Authentication OAuth](./img/claude-connector-details.png)
+
+    <Steps>
+    ### Fill in the connector form
+
+    In **Claude.ai** (or Claude Desktop), open **Settings → Connectors → Add custom connector**. In **ChatGPT**, open **Settings → Apps & connectors** and add a custom MCP connector. Copy each value into the matching field:
+
+    | Field | Value |
+    | --- | --- |
+    | **Name** | `Lamatic` |
+    | **Server URL** | `https://mcp.lamatic.ai/mcp` |
+    | **Authentication** | `OAuth` |
+
+    ### Connect
+
+    Save the connector, then sign in to Lamatic when prompted.
+    </Steps>
+  </Tabs.Tab>
+
+  <Tabs.Tab>
+    Works with **Cursor**, **VS Code**, **Antigravity**, **Windsurf**, **Zed**, and **Cline**.
+
+    **Cursor, Antigravity, Windsurf, and Cline**
+
+    Add this to your IDE's MCP config file (or use the **Add to Cursor** button above):
+
+    ```json
     {
-      "id": "lamatic-pat",
-      "type": "promptString",
-      "description": "Lamatic personal access token",
-      "password": true
+      "mcpServers": {
+        "lamatic": {
+          "type": "http",
+          "url": "https://mcp.lamatic.ai/mcp"
+        }
+      }
     }
-  ]
-}
-```
+    ```
 
-For Claude Code:
+    | IDE | Where to add |
+    | --- | --- |
+    |  **Cursor** | Click **Add to Cursor** above, or `.cursor/mcp.json` (project) / `~/.cursor/mcp.json` (global) |
+    |  **Antigravity** | MCP Servers panel or `mcp_config.json` |
+    |  **Windsurf** | `~/.codeium/windsurf/mcp_config.json` |
+    |  **Cline** | **MCP Servers → Configure MCP Servers** (`cline_mcp_settings.json`) |
+    |  **Zed** | `~/.config/zed/settings.json` → add remote MCP server `https://mcp.lamatic.ai/mcp` |
 
-```bash
-claude mcp add lamatic -e LAMATIC_PAT=lam_pat_... -- npx -y @lamatic/mcp
-```
+     **VS Code**
 
-The `docs` and `kits` tools work even before you add a token.
+    Use the **Add to VS Code** button above, or add this to `.vscode/mcp.json`:
 
-If your client starts the old 1.x server or reports that it cannot find an executable, run `npx -y @lamatic/mcp@4.2.0`. In JSON configs, replace the package argument with `@lamatic/mcp@4.2.0` and restart the client.
+    ```json
+    {
+      "servers": {
+        "lamatic": {
+          "type": "http",
+          "url": "https://mcp.lamatic.ai/mcp"
+        }
+      }
+    }
+    ```
+
+    **Other MCP clients**
+
+    Any client that supports remote (Streamable HTTP) MCP servers with OAuth works. Add `https://mcp.lamatic.ai/mcp` as the server URL.
+  </Tabs.Tab>
+
+  <Tabs.Tab>
+    To run the server on your machine instead, use the [`@lamatic/mcp`](https://www.npmjs.com/package/@lamatic/mcp) package with a personal access token. Create one at **[studio.lamatic.ai/pat/new](https://studio.lamatic.ai/pat/new)**: pick a project and permissions, and Studio shows the config for your client. A token covers one project.
+
+    ```json
+    {
+      "mcpServers": {
+        "lamatic": {
+          "command": "npx",
+          "args": ["-y", "@lamatic/mcp"],
+          "env": { "LAMATIC_PAT": "lam_pat_..." }
+        }
+      }
+    }
+    ```
+
+    For **VS Code**, put this in `.vscode/mcp.json`. VS Code prompts for the token so you can keep it out of the file.
+
+    ```json
+    {
+      "servers": {
+        "lamatic": {
+          "type": "stdio",
+          "command": "npx",
+          "args": [
+            "-y",
+            "@lamatic/mcp"
+          ],
+          "env": {
+            "LAMATIC_PAT": "${input:lamatic-pat}"
+          }
+        }
+      },
+      "inputs": [
+        {
+          "id": "lamatic-pat",
+          "type": "promptString",
+          "description": "Lamatic personal access token",
+          "password": true
+        }
+      ]
+    }
+    ```
+
+    For Claude Code:
+
+    ```bash
+    claude mcp add lamatic -e LAMATIC_PAT=lam_pat_... -- npx -y @lamatic/mcp
+    ```
+
+    The `docs` and `kits` tools work even before you add a token.
+
+    If your client starts the old 1.x server or reports that it cannot find an executable, run `npx -y @lamatic/mcp@4.2.0`. In JSON configs, replace the package argument with `@lamatic/mcp@4.2.0` and restart the client.
+  </Tabs.Tab>
+</Tabs>
+
+<Callout type="warning">
+  **Using `@lamatic/mcp` 1.x, `@lamatic/graph-mcp` or `@lamatic/dev-mcp` from npm?** Those packages, and the `graph_auth_login` / `dev_auth_login` tools that took an org API key (`lt-org-…`) and project API key (`lt-mmup-…`), are deprecated. Remove them from your MCP config and connect to `https://mcp.lamatic.ai/mcp` instead. `npx -y @lamatic/mcp` now installs 4.x, which ignores the 1.x settings; to keep 1.x running until you switch, use `npx -y @lamatic/mcp@1`.
+</Callout>
 
 ---
 
@@ -15695,7 +15793,9 @@ why did the last run of the Onboarding flow fail?
 
 ## Links
 
+- [MCP Overview](/docs/mcp): compare Lamatic MCP, MCP Node, and Docs MCP
 - [Connected apps](https://studio.lamatic.ai/pat) in Lamatic Studio
+- [Claude Directory](https://claude.ai/directory/lamatic) · [ChatGPT Apps](https://chatgpt.com/apps/lamatic) · [Grok Build Directory](https://grok-build.directory/plugins/lamatic)
 - [Docs MCP](/docs/mcp/docs-mcp): ask questions about Lamatic from your AI assistant
 - [MCP Node](/docs/mcp/mcp-node): call external MCP servers from inside a flow
 
@@ -15709,6 +15809,10 @@ Source: https://lamatic.ai/docs/mcp/mcp-node.md
 # MCP Node
 
 Model Context Protocol (MCP) is a standardized protocol that enables AI models to securely access external data sources and tools through a structured interface. It provides a secure, efficient, and standardized way for AI applications to interact with external resources, databases, APIs, and tools without compromising security or performance.
+
+<Callout type="info">
+  **MCP Node** lets your Lamatic flow call tools from external MCP servers. To connect external AI assistants (Claude, ChatGPT, Grok, Cursor, VS Code) to your Lamatic projects, use **[Lamatic MCP](/docs/mcp/lamatic-mcp)** instead (see [MCP Overview](/docs/mcp) to compare all options).
+</Callout>
 
 ![mcp-overview](../mcp-tools/img/mcp-overview.png)
 
@@ -15850,6 +15954,8 @@ The MCP node allows you to:
 2. **Verify Configuration** – Ensure all connection parameters are correct
 3. **Test Connectivity** – Use simple test calls to verify server accessibility
 4. **Monitor Performance** – Track response times and identify bottlenecks
+
+## Related MCP Docs
 
 
 ---

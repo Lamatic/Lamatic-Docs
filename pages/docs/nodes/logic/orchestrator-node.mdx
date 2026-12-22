@@ -1,0 +1,178 @@
+---
+title: Orchestrator Node
+description: The Orchestrator Node runs a set of flows as a dependency graph, with conditions, in parallel.
+type: Logic
+order: 5
+---
+import { NodeOverview } from "@/components/NodeOverview";
+import { NodeTypeInfo } from "@/components/NodeTypeInfo";
+
+# Orchestrator Node
+
+<NodeOverview slug="orchestrator-node" type="logic" />
+
+## Overview
+
+The Orchestrator Node runs many flows from one node. You describe the flows and how they depend on each other. The node then runs them in the right order, in parallel where it can, and returns one result with the status and output of every flow.
+
+Use it when one request has to run many independent checks or steps. For example, a document review that runs 50 rules, where some rules need the output of others.
+
+<NodeTypeInfo
+  batchTrigger={false}
+  eventTrigger={false}
+  action={true}
+  description="This node is an **Action** node that runs a set of flows as a dependency graph and returns every flow's result."
+/>
+
+## Features
+
+<details>
+  <summary>**Key Functionalities**</summary>
+  1. **Dependency graph**: Up to 100 flows per run. Each flow can depend on others.
+  2. **Parallel runs**: 1 to 25 flows run at once.
+  3. **Conditions and run rules**: Skip a flow when a condition is false, or when its dependencies did not succeed.
+  4. **Timeouts and fail fast**: Set a limit for the whole run and for each flow, and stop starting new flows after the first failure.
+  5. **Resumable runs**: Save run state so a retry skips flows that already succeeded.
+</details>
+
+<details>
+  <summary>**Benefits**</summary>
+  1. **One node instead of many**: Replace long chains of Flow nodes with one config.
+  2. **Faster runs**: Independent flows run at the same time.
+  3. **Data-driven**: The config can come from a variable, so you can load it from a table or build it in a Code node.
+</details>
+
+## Prerequisites
+
+- The flows you want to run, either deployed in the same project (referenced by `flowId`) or as an inline graph (`config`).
+- A flow config, pasted as JSON or produced by an earlier node.
+
+---
+
+## Configuration Reference
+
+| **Parameter** | **Description** | **Required** | **Default** |
+| --- | --- | --- | --- |
+| **Flow sequence config** | JSON, or one variable, that resolves to `{ "flows": { <key>: <block> } }`. Up to 100 flows. | ✅ | |
+| **Input** | The run's shared data, passed to every flow. | ✅ | `{{triggerNode_1.output}}` |
+| **Concurrency** | Flows running at once, 1 to 25. | | `10` |
+| **Timeout (ms)** | Limit for the whole run, 1,000 to 3,600,000 ms (1 hour). Flows still running are marked `timed_out`. | | `600000` |
+| **Fail fast** (Advanced) | Stop starting new flows after the first failure. Flows already running finish. | | `false` |
+| **Log metadata** (Advanced) | Tags added to every log row of the run, for example `{ "state": "NJ" }`. | | |
+| **Persist run state** (Advanced) | `Auto`, `On` or `Off`. Saves run state so a retry skips flows that already succeeded. `Auto` saves async runs only. | | `Auto` |
+| **Keep for (days)** (Advanced) | How long saved run state is kept, 1 to 30 days. Shown when Persist is `On`. | | `7` |
+| **Store inputs** (Advanced) | Also save the inputs each flow ran with. Shown when Persist is `On`. | | `false` |
+| **Start fresh** (Advanced) | Ignore saved state and rerun every flow. Shown when Persist is `On`. | | `false` |
+
+Run settings (input, concurrency, timeout and the Advanced fields) come only from the panel. Putting them inside the flow sequence config is an error.
+
+### Flow block fields
+
+Each key under `flows` names one flow. Keys start with a letter and use only letters, numbers and `_`.
+
+| **Field** | **Description** |
+| --- | --- |
+| `name` | A readable name for this flow, shown in the run view and in error messages. Defaults to the key. |
+| `dependsOn` | Keys of the flows that must finish first. Use `[]` for none. |
+| `flowId` | A deployed flow in the same project. Use this or `config`. |
+| `config` | An inline flow graph, `{ "nodes": [...], "edges": [...] }`. Use this or `flowId`. See [Inline configs](#inline-configs). |
+| `inputs` | The payload for this flow. Templates can read `{{orchestrator.input.<field>}}`, `{{<key>.output.<path>}}`, `{{<key>.status}}` and `{{<key>.error}}`. |
+| `runWhen` | `all_success` (default), `any_success` or `all_done`. Decides what happens when a dependency did not succeed. |
+| `condition` | A condition in the same JSON format as the Condition node. When it is false, the flow is skipped. |
+| `timeoutMs` | Limit for this flow, up to 3,600,000 ms. |
+| `logMetadata` | Tags added to this flow's log rows. `logMetadata.group` also groups flows in the run view. |
+
+A flow without `inputs` receives `{ input, <dependencyKey>: { output } }`. A dependency that did not succeed gives `{ output: null }`.
+
+---
+
+## Example
+
+Two checks run in parallel. A third runs only after both succeed.
+
+```json
+{
+  "flows": {
+    "tax_search": {
+      "dependsOn": [],
+      "flowId": "4be6dea6-d13c-44d8-87cf-5ad46361c890",
+      "inputs": { "address": "{{orchestrator.input.address}}" }
+    },
+    "deed_chain": {
+      "dependsOn": [],
+      "flowId": "9a1f0c52-3e7b-4d0a-9b8e-2f6c1d7e4a10"
+    },
+    "final_review": {
+      "dependsOn": ["tax_search", "deed_chain"],
+      "runWhen": "all_success",
+      "flowId": "c2d4e6f8-1a3b-4c5d-8e9f-0a1b2c3d4e5f",
+      "inputs": {
+        "tax": "{{tax_search.output}}",
+        "deeds": "{{deed_chain.output}}"
+      }
+    }
+  }
+}
+```
+
+---
+
+## Output
+
+| **Field** | **Description** |
+| --- | --- |
+| `ok` | `true` when every flow succeeded or was skipped. |
+| `status` | `completed`, `partial`, `failed` or `timed_out`. |
+| `runId` | Id of this run. |
+| `durationMs` | Time the whole run took, in ms. |
+| `counts` | `total`, `success`, `failed`, `skipped`, `timedOut`. |
+| `flows` | Result of each flow, by key: `status`, `sourceType`, `output`, `error`, `conditionResult`, `skipReason`, `startedAt`, `endedAt`, `durationMs`, `attempts`. |
+
+`error` has `message` (a string) and `failedNode` (a string: the id of the node that failed, such as `codeNode_3`). This is simpler than the `failedNode` object in [Flow logs](/docs/error-reference#reading-an-error-in-the-logs).
+
+`skipReason` is one of `condition_false`, `dependency_failed`, `dependency_skipped`, `no_dependency_succeeded` or `run_aborted`.
+
+```json
+{
+  "ok": false,
+  "status": "partial",
+  "runId": "…",
+  "durationMs": 24310,
+  "counts": { "total": 3, "success": 1, "failed": 1, "skipped": 1, "timedOut": 0 },
+  "flows": {
+    "tax_search": { "status": "success", "output": { "found": true } },
+    "deed_chain": { "status": "failed", "error": { "message": "…", "failedNode": "codeNode_3" } },
+    "final_review": { "status": "skipped", "skipReason": "dependency_failed" }
+  }
+}
+```
+
+---
+
+## Inline configs
+
+A flow given as `config` runs inside the Orchestrator's own run instead of as a deployed flow. A few things work differently:
+
+- **No Batch or Loop nodes.** Inline graphs can't contain Batch or Loop nodes, the same as flows run by the Execute Flow node. Put that work in a deployed flow and reference it with `flowId`.
+- **Code node size.** Each Code node in an inline graph is sent to the code runner, which limits how long one Code node's code can be. Deployed flows (`flowId`) don't have this limit, because their code is built when they deploy. If a Code node is too long, split it into two.
+- **Trigger fields.** The inline graph's trigger fields are checked. Pass them in `inputs`, for example `{ "json": "{{orchestrator.input.json}}" }` for a trigger with a `json` field.
+- **Up to 100 nodes** in each inline graph.
+
+## Viewing runs
+
+- **Test run:** the node's result shows every flow in a table, tree or text view, with a dependency graph and each flow's details. Flows with the same `logMetadata.group` are drawn together.
+- **Logs:** the run's child flows appear under the Orchestrator's log row, with their status. Logs draws the dependency graph from the flow config saved in the logs. A very large config, such as many inline graphs, is too big to save whole, so the run is listed without its graph. A test run of the same config shows the graph.
+
+## Limits
+
+- Up to 100 flows per run.
+- Concurrency 1 to 25.
+- Run timeout up to 1 hour. Studio test runs stop at about 13 minutes.
+- `inputs` and `condition` can be nested up to 100 levels.
+- Up to 100 nodes in each inline `config`, with no Batch or Loop nodes (see [Inline configs](#inline-configs)).
+- Each flow counts toward the project's Execute Flow calls per request: 100 on non-enterprise plans. An orchestration of 100 flows needs an enterprise project.
+
+## Related
+
+- [Execute Flow Node](./execute-flow): run one flow from another.
+- [Code Node](./code-node): `orchestrate()` runs the same engine from code.

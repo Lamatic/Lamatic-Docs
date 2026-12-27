@@ -5488,6 +5488,7 @@ const newObj = { ...obj, d: 4 };
 output = {
   "newObj": newObj
 };
+```
 
 
 ---

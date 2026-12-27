@@ -2143,7 +2143,7 @@ A unique identifier for a specific Flow. You'll need this when triggering a Flow
 
 - Check out our [Quickstart Guide](/docs/get-started) to get hands-on experience
 - Browse our [Guides](/guides) for step-by-step tutorials
-- Review our [Concepts](/docs/concepts) section for deeper explanations
+- Review our [Concepts](/docs/concepts/llm-prompting) section for deeper explanations
 
 
 ---
@@ -6378,7 +6378,7 @@ Each classifier becomes a **branch in your flow**. Add the next nodes
 | **Parameter**             | **Description**                                                                                                | **Example Value**            |
 | ------------------------- | -------------------------------------------------------------------------------------------------------------- | ---------------------------- |
 | **Generative Model Name** | Select the model to generate text based on the prompt.                                                         | Gemini Model                 |
-| **Prompt Template**       | Define the instructions for generating the text output.Define the instructions for generating the text output. | Tell me something about Bali |
+| **Prompt Template**       | Define the instructions for generating the text output.                                                       | Tell me something about Bali |
 | **Classifier**            | Add Classifier with optional description. The two-field editor (Name + Description) supports inline editing for both fields, enabling quick and seamless updates. | `Classifier 1`               |
 | **System Prompt**         | System prompt to guide the LLM                                                                                 | You are Travel Planner       |
 
@@ -6744,7 +6744,7 @@ Vibrant colors, bold typography, minimalist design, 16:9 ratio.
 | **Parameter**             | **Description**                                                                                                | **Example Value**             |
 | ------------------------- | -------------------------------------------------------------------------------------------------------------- | ----------------------------- |
 | **Generative Model Name** | Select the model to generate text based on the prompt.                                                         | Open AI Model                 |
-| **User Prompt**           | Define the instructions for generating the text output.Define the instructions for generating the text output. | Create a Image of Car in Bali |
+| **User Prompt**           | Define the instructions for generating the text output.                                                       | Create a Image of Car in Bali |
 
 ## Low-Code Example
 
@@ -6883,7 +6883,7 @@ Extract the following details from this text and return as JSON:
 | ---------------------------- | -------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
 | **Generative Model Name**    | Select the model to generate text based on the prompt.                                                         | Gemini Model                          |
 | **Output Schema (Zod JSON)** | Define the output structure and validation rules using Zod JSON.                                               | JSON Schema                           |
-| **User Prompt**              | Define the instructions for generating the text output.Define the instructions for generating the text output. | Tell me travel from Bali to Singapore |
+| **User Prompt**              | Define the instructions for generating the text output.                                                       | Tell me travel from Bali to Singapore |
 | **System Prompt**            | System prompt to guide the LLM                                                                                 | You are Travel Planner                |
 
 ## Low-Code Example
@@ -7559,9 +7559,9 @@ Review this product image:
 | **Parameter**             | **Description**                                                                                                | **Example Value**                |
 | ------------------------- | -------------------------------------------------------------------------------------------------------------- | -------------------------------- |
 | **Generative Model Name** | Select the model to generate text based on the prompt.                                                         | Gemini Model                     |
-| **Prompt Template**       | Define the instructions for generating the text output.Define the instructions for generating the text output. | Tell me something about Bali     |
+| **Prompt Template**       | Define the instructions for generating the text output.                                                       | Tell me something about Bali     |
 | **Attachments**           | Select the attachments to be used for the multi modal LLM.                                                     | `{{triggerNode_1.output.topic}}` |
-| **Messages (History)**    | Pass your messages history herePass                                                                            | []                   |
+| **Messages (History)**    | Pass your messages history here                                                                               | `[]`                             |
 | **System Prompt**         | System prompt to guide the LLM                                                                                 | You are Travel Planner           |
 
 ## Low-Code Example

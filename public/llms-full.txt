@@ -7091,8 +7091,9 @@ Score the following response:
 | **Parameter**             | **Description**                                                                                                | **Example Value**            |
 | ------------------------- | -------------------------------------------------------------------------------------------------------------- | ---------------------------- |
 | **Generative Model Name** | Select the model to generate text based on the prompt.                                                         | Gemini Model                 |
-| **User Prompt**           | Define the instructions for generating the text output.Define the instructions for generating the text output. | Tell me something about Bali |
+| **User Prompt**           | Define the instructions for generating the text output.                                                       | Tell me something about Bali |
 | **System Prompt**         | System prompt to guide the LLM                                                                                 | You are Travel Planner       |
+| **Messages (History)**    | Pass conversation history to the model, such as `chatHistory` from the Chat Widget.                          | `[]`                         |
 
 ## Low-Code Example
 
@@ -14753,11 +14754,13 @@ This allows the chat widget input to properly receive focus even when the Drawer
 
 If your Flow answers the first message and then fails with `Requests ending with a model turn are not supported`, the chat history sent to Gemini likely ends with a bot reply. The widget then shows only the generic message from **Error Message** in the Messages settings.
 
+This workaround is for the **1 - Getting Started** starter Flow. If your Flow has custom instructions or variables in the **User** message, keep them there and remove only the chat history so the bot keeps its intended behavior.
+
 **Solution:**
 
 1. Open the Generate Text Node in your Flow.
 2. Clear the **Messages (History)** field.
-3. Keep only the `chatMessage` variable in the **User** message.
+3. Keep only the `chatMessage` variable in the **User** message (preserve any custom instructions or variables you added).
 4. Click **Save**, reset the chat session, and test again.
 
 The Node then answers each message on its own and no longer sees earlier turns.

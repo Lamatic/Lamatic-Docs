@@ -1,3 +1,8 @@
+---
+title: Cookies Policy
+description: Lamatic.ai Cookies Policy
+---
+
 # Cookies Policy
 
 Last updated: February 5, 2025
